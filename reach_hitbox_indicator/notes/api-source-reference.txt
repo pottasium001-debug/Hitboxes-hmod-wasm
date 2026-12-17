@@ -1,0 +1,121 @@
+Reach Hitbox Indicator - API source reference
+
+This note gathers the requested API details from the named source files. It is not a
+copy of the complete SDK files. Items not present in those sources are listed under
+"Stop conditions" rather than inferred.
+
+1. Generated API: mod_api_generated.rs
+
+render_player_pre
+
+Before a player is drawn (NeoForge's RenderPlayerEvent.Pre): once a frame for each other
+player in view and for this window's player in third person (including F5 front view)
+or when render_first_person_body opted in. It runs before render_living_pre.
+player is its render state, who its profile name and whether it is this window's own
+player, and draw the frame render_living_pre gets. Set canceled to skip all of the
+player's drawing this frame, render_living_pre, render_living_post and render_player_post
+included. Left uncanceled, hidden.hide(part) (or hidden.hide_named(name)) leaves only
+that part out of the vanilla model this frame (after Skin Customization), as a mod drawing
+its own outer skin layer does: a hidden part takes its children with it (the hat goes with
+the head), while its armour, held items and other layers keep every part. The name cape
+leaves the player's cape out this frame (vanilla's AvatarRenderState.showCape,
+PlayerCapeModel's part), as a mod's armour over the back does.
+Side: client.
+
+Return Flow::Cancel to take it: this sets canceled, and later mods are skipped unless they
+listen with #[listener(receive_cancelled)]; those see event.cancelled and may set it back
+to false.
+
+The generated file does not provide declarations for WorldDrawn,
+WorldDrawContext::lines, EntityRef's type definition, or
+PlayerRef::within_entity_reach. WorldDrawContext and EntityRef do appear as referenced
+types elsewhere in the generated file.
+
+2. Hook inventory: hooks-all.txt
+
+hook:world_drawn (NeoForge: RenderLevelStageEvent.AfterLevel)
+    The world is drawn (see [WorldDrawn]). Not called on the title screen's panorama.
+
+method:WorldDrawContext::lines
+    Submit unlit ARGB world lines atomically. Invalid coordinates or widths,
+    [description ends here in this file]
+
+handle:PlayerRef::within_entity_reach
+    Side: both.
+    No signature or further description is present in this file.
+
+hook:render_player_pre
+    Before a player is drawn (NeoForge's RenderPlayerEvent.Pre): once a frame for each other
+    [description ends here in this file]
+
+3. Entity source: host/entities.rs
+
+fn entity_bounding_box(&self, entity: EntityRef) -> Option<[[f64; 3]; 2]>;
+
+The entity's box (Entity.getBoundingBox): its lowest and highest corner. A display has
+coincident corners at its position; its width and height are used for render culling.
+None for the kinds whose box Horizon doesn't keep (markers, End crystals, the dragon);
+a dragon part's is its own. On a client, reads its own copy of a tracked entity, or the
+local player's predicted box.
+
+fn entity_eye_position(&self, entity: EntityRef) -> Option<[f64; 3]>;
+    On a client, reads the local player's predicted position and dimensions, or a tracked
+    entity's own copy.
+
+fn entity_view_vector(&self, entity: EntityRef) -> Option<[f64; 3]>;
+    This method is server-side.
+
+There is no local_player method in entities.rs.
+
+4. Client targeting source: host/client_view.rs
+
+fn crosshair_target(&self) -> Option<CrosshairTarget>;
+    The ordinary block-or-entity pick (Minecraft.hitResult), using the game's targeting ray,
+    reach and occlusion. None without a client world or on a miss. Entity hits carry this
+    client level's epoch. Unlike native_view_hit, this never traces distant terrain.
+
+fn targeting(&self) -> ClientTargeting;
+    Current targeting controls. Stale entity overrides are omitted. Reach comes from the
+    player's vanilla interaction-range attributes, including server and equipment modifiers:
+    this is the read for the player's block and entity reach.
+
+fn set_targeting(&self, targeting: ClientTargeting) -> bool;
+    Sets the window's targeting controls for subsequent picks. False, without changing any
+    control, outside a client world or for a stale/self entity. Entity range, item attack
+    range and (unless enabled here) occlusion are checked again when attacking. This does
+    not change server reach checks or attack cooldowns. None clears an entity override.
+
+5. Settings source: content/mod_settings.rs
+
+SettingSpec describes a setting registered with Registrar::register_setting: its key,
+label and tooltip translation keys, and kind. This file defines SettingSpec constructors:
+
+pub fn toggle(key: impl Into<String>, label: impl Into<String>, default: bool) -> Self;
+pub fn choice<S: Into<String>>(
+    key: impl Into<String>,
+    label: impl Into<String>,
+    options: impl IntoIterator<Item = S>,
+    default: usize,
+) -> Self;
+pub fn range(
+    key: impl Into<String>,
+    label: impl Into<String>,
+    min: f64,
+    max: f64,
+    step: f64,
+    default: f64,
+) -> Self;
+pub fn color(key: impl Into<String>, label: impl Into<String>, default: u32) -> Self;
+
+The exact Registrar::register_setting signature is not declared in mod_settings.rs.
+
+Stop conditions
+
+- The requested generated file does not declare WorldDrawn, WorldDrawContext::lines,
+  the EntityRef type, or PlayerRef::within_entity_reach.
+- hooks-all.txt contains abbreviated entries for render_player_pre and
+  WorldDrawContext::lines; the full render_player_pre description above is from
+  mod_api_generated.rs.
+- entities.rs does not declare local_player.
+- mod_settings.rs documents the registered SettingSpec but does not declare the exact
+  Registrar::register_setting signature.

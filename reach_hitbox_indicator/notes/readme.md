@@ -97,3 +97,5 @@ Stop conditions
 - entities.rs does not declare local_player.
 - mod_settings.rs defines SettingSpec constructors, but not the exact
   Registrar::register_setting signature.
+
+Plain-text API excerpts and stop conditions — api-source-reference.txt
