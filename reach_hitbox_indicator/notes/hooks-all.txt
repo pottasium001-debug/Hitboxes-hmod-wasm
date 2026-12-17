@@ -1,0 +1,2102 @@
+fn:client::widgets::is_allowed_chat_character
+    `StringUtil.isAllowedChatCharacter`.
+handle:Billboard::ALL
+    Every constraint, in ordinal order.
+handle:BossBarColor::ALL
+    Every color, in ordinal order.
+handle:BossBarOverlay::ALL
+    Every overlay, in ordinal order.
+handle:Corner::ALL
+handle:Direction::ALL
+handle:EntityRef::entities_team_damage_allowed
+    Side: server.
+handle:EntityRef::reset_fall_distance
+    `Entity.resetFallDistance`: how far the entity has fallen is forgotten, so its next
+handle:EntityRef::set_fall_distance
+    Sets the blocks the entity has fallen (`Entity.fallDistance`), as Paper's
+handle:EquipmentRenderSlot::ALL
+    Every slot.
+handle:EquipmentSlot::ALL
+handle:FallOnEvent::request
+    Ask for a write at the block the entity landed on. It is applied once the entity's
+handle:GameMode::ALL
+    Every mode, in id order.
+handle:HumanoidPart::ALL
+    Every part, parents before their children.
+handle:ItemAttributeModifiers::remove_all_for
+    `removeAllModifiersFor`: removes every modifier of `attribute`.
+handle:ItemDisplayContext::ALL
+    Every context, in ordinal order (vanilla's id is the index).
+handle:LevelRef::all_entities
+    Side: server.
+handle:LivingRef::remove_all_effects
+    Side: server.
+handle:ModelPart::reset_all_poses
+    Puts it and every part under it back at their initial poses, as
+handle:MoveCause::ALL
+    Every cause, in ordinal order.
+handle:NoteInstrument::ALL
+    Every instrument, in the `instrument` property's order.
+handle:PathComputationType::ALL
+    Every kind, in vanilla's order.
+handle:PathType::ALL
+    Every kind, in declaration order: `ALL[kind as usize] == kind`.
+handle:RailShape::ALL
+    Every shape, in vanilla's order.
+handle:RenderLevelStage::ALL
+    Every stage, in the order the frame reaches them.
+handle:SoundSource::ALL
+    Every source, in vanilla's order (`SoundSource.values()`).
+handle:TextEdit::select_all
+    Ctrl+A: the cursor at the end and everything selected.
+handle:ToClient::send_to_all
+    Queue `value` to every online player on the server in one host call.
+hook:fall_on  (NeoForge: LivingFallEvent)
+    An entity landed on a block state this part is attached to (`Block.fallOn`), after falling `event.distance` blocks. `event.damage` is the fall damage the entity calculated, before hurt handling and the fall sounds: change it, and zero prevents both. An entity that cannot be hurt by the fall (creative, fall immune) is told with zero damage and keeps its immunity, and a cancelled fall still lands. It runs inside the entity's move, on the level random host: it reads blocks and draws the level's random in vanilla's order, and cannot write. A write the override makes (farmland turning to dirt, a turtle egg breaking) is asked with `event.request(LandingWrite::SetBlock(state))` or `LandingWrite::DestroyBlock { drop }` and lands at the block the entity landed on once the entity's batch has ticked, in the order asked, if the block is still the state it landed on. SetBlock takes an API BlockState. The complete requested batch is checked before queuing: an invalid key or ordinal refuses all writes and sibling outputs from that callback, including damage. The original landed-state guard is checked once per batch, not between its ordered writes. Players, mobs and dropped items land here (an item as an `EntityRef` of kind `minecraft:item`, with zero damage: items take none); projectiles and the other entities do not.
+hook:falling_tick  (NeoForge: IFallableExtension.fallingTick)
+    A falling block of `state` ticked and is still in the air
+hook:living_fall  (NeoForge: LivingFallEvent)
+    A living entity is about to handle a fall (`LivingFallEvent`). Mods may
+hook:player_flyable_fall  (NeoForge: PlayerFlyableFallEvent)
+    NeoForge's `PlayerFlyableFallEvent`: server player `player` (`name`) landed after
+macro:if_installed
+    `if_installed!(host, other_mod, { other_mod::call(); })`: runs the block only where the optional
+method:BlockPart::fall_on
+    An entity landed on a block state this part is attached to (`Block.fallOn`), after falling `event.distance` blocks. `event.damage` is the fall damage the entity calculated, before hurt handling and the fall sounds: change it, and zero prevents both. An entity that cannot be hurt by the fall (creative, fall immune) is told with zero damage and keeps its immunity, and a cancelled fall still lands. It runs inside the entity's move, on the level random host: it reads blocks and draws the level's random in vanilla's order, and cannot write. A write the override makes (farmland turning to dirt, a turtle egg breaking) is asked with `event.request(LandingWrite::SetBlock(state))` or `LandingWrite::DestroyBlock { drop }` and lands at the block the entity landed on once the entity's batch has ticked, in the order asked, if the block is still the state it landed on. SetBlock takes an API BlockState. The complete requested batch is checked before queuing: an invalid key or ordinal refuses all writes and sibling outputs from that callback, including damage. The original landed-state guard is checked once per batch, not between its ordered writes. Players, mobs and dropped items land here (an item as an `EntityRef` of kind `minecraft:item`, with zero damage: items take none); projectiles and the other entities do not.
+method:BlockPart::falling_tick
+    A falling block of `state` ticked and is still in the air
+method:CauldronInteractions::register_tag_to_all
+    [`Self::register_tag`] over the complete prepared dispatcher set, queued as
+method:CauldronInteractions::register_to_all
+    Queue registration over the complete prepared dispatcher set, including later declarations.
+method:Hooks::living_fall
+    A living entity is about to handle a fall (`LivingFallEvent`). Mods may
+method:Hooks::player_flyable_fall
+    NeoForge's `PlayerFlyableFallEvent`: server player `player` (`name`) landed after
+method:Messages::text_allowed
+    Side: server.
+method:item::menu::SlotView::allow_modification
+method:prelude::ClientInputClientHost::all_keybinds
+    Side: client.
+method:prelude::EntitiesServerHost::spawn_falling_block
+    Side: server.
+type:FallOnEvent
+    What [`BlockPart::fall_on`] is told. Each field is that hook's argument of the same name, described in the hook's doc.
+type:Falling
+    What a mod's falling block does when it lands and when it hits.
+type:FallingTickEvent
+    What [`BlockPart::falling_tick`] is told. Each field is that hook's argument of the same name, described in the hook's doc.
+type:LivingFallEvent
+    What [`Hooks::living_fall`] is told. Each field is that hook's argument of the same name, described in the hook's doc.
+type:PlayerFlyableFallEvent
+    What [`Hooks::player_flyable_fall`] is told. Each field is that hook's argument of the same name, described in the hook's doc.
+hook:connects_to  (NeoForge: none (vanilla FenceBlock.connectsTo / WallBlock.connectsTo / IronBarsBlock.attachsTo))
+    Whether a fence, wall, or iron bars or pane of yours connects a side:
+hook:item_after_vertical_collision  (NeoForge: none (Block.updateEntityAfterFallOn; dropped-item contact))
+    `native_item_after_vertical_collision` lends a dropped item's active stack after vertical collision response, before block effects, merging and pickup. The block is the one selected by the legacy on-position query. `client` identifies prediction. Set `discard` (trait `Flow::Cancel`) or set the stack to None to consume the item without loot or pickup. A movement skipped by the normal item tick sends no notification. Bundles need "hooks": @API:item_after_vertical_collision@.
+hook:remove_block  (NeoForge: none (vanilla Level.removeBlock; no NeoForge event covers this call))
+    Choose the state left by removing your block. Return a state in `answer`
+hook:validate_tickets  (NeoForge: LoadingValidationCallback)
+    `dimension`'s level has loaded the saved chunk tickets of `controller`
+fn:block::fluid_util::interact_with_fluid_handler
+    `FluidUtil.interactWithFluidHandler` for a block: `player`'s `hand` against the tanks of the
+fn:block::fluid_util::interact_with_handler
+    `FluidUtil.interactWithFluidHandler` for any handler: fills the fluid container `player`
+fn:block::fluid_util::try_pickup_fluid
+    `FluidUtil.tryPickupFluid` with a side: [`try_pickup_world_fluid`] first, and where the
+fn:block::fluid_util::try_pickup_world_fluid
+    `FluidUtil.tryPickupFluid` without a side: the fluid source at `pos` in `level`, a
+fn:block::fluid_util::try_place_fluid
+    `FluidUtil.tryPlaceFluid` with a handler: a bucket of the first fluid of `source`, index by
+fn:block_providers
+    The providers mods registered for capability `key` at `at`, of the block there and of the
+fn:client::widgets::filter_text
+    `StringUtil.filterText`: the allowed characters, and line breaks where
+fn:entity_providers
+    The providers mods registered for `key` and the type of `entity`, for the game's own
+fn:has_entity_providers
+    Whether any mod registered a provider of entity capability `key`, for any entity type: one
+fn:item::mod_slots::native_mod_slot_will_change
+    Ask the pre-change listeners whether the change may go ahead. `cancel`
+fn:move_energy
+    Moves up to `max` energy out of `from` into `to` (NeoForge's `EnergyHandlerUtil.move`), in
+fn:move_resources
+    Moves up to `max` of what `filter` accepts out of `from` into wherever `to` takes it, index by
+fn:profiling::guard
+    Start a named scope in the running game's timing report. Standalone mod
+fn:project_data_map
+    Decode every entry of `map` into an ordered, client-safe projection. A
+fn:strict_math::cos
+    StrictMath-exact cosine, linked into the caller without a host call.
+fn:strict_math::exp
+    StrictMath-exact exponential, linked into native and wasm guests without host calls.
+fn:strict_math::pow
+    StrictMath-exact power, linked into native and wasm guests without host calls.
+fn:strict_math::sin
+    StrictMath-exact sine, linked into the caller without a host call.
+fn:strict_math::tan
+    StrictMath-exact tangent, linked into the caller without a host call.
+fn:transfer
+    Moves up to `max` of `resource` out of `from` into `to`, in transaction `tx`: how much moved.
+fn:transfer_matching
+    Moves up to `max` of what `filter` accepts out of `from` into `to` (NeoForge's
+handle:AttachedEnergy::new
+    `attachment` on `holder`, holding up to `capacity`, at most `max_insert` in and
+handle:BakedModels::edit_quads
+    Inspect and edit one baked model's quads in order. Returning `Keep` for all quads copies
+handle:BakedModels::visit_block_state
+    Visit every possible baked variant of this exact block state, without sampling its render RNG.
+handle:BehaviorCx::mob
+    The mob this behavior runs on, a fresh handle each call.
+handle:BiomeKey::data
+    Read this biome's data as for [`ItemKey::data`]. Expired or foreign tokens
+handle:BlockEntityRef::set_data_slot
+    Side: server.
+handle:BlockStates::is_correct_tool_for_drops
+    `ItemStack.isCorrectToolForDrops(state)`: whether `stack` is a correct tool for `state`'s
+handle:ChunkCost::new
+    `calls` block entity ticks in the chunk of `dimension` that took `nanos`.
+handle:ChunkRef::set_mod_forced
+    Side: server.
+handle:ClientReloadContext::list
+    Converted IDs, across all namespaces, in deterministic resource-ID order.
+handle:ConfigPath::is_valid_name
+    Whether a directory-entry name or listing cursor is portable and safe,
+handle:ConfigPath::root
+    The calling mod's bulk-data root, for listing or stat. The shared
+handle:DataMapProjection::sync
+    Read the map now, replace the projection at `holder` and queue its sync.
+handle:DatapackCandidate::bind_tags
+    Bind the engine's fully resolved tags atomically against accepted entries.
+handle:DatapackCandidate::build
+    Decodes the winning file of every entry of every declared registry in `files`
+handle:DisplayRef::set_start_interpolation
+    Side: server.
+handle:DragonRef::set_phase
+    Side: server.
+handle:EntityRef::detach_leash
+    Side: server.
+handle:EntityRef::fluid_heights
+    Side: both.
+handle:EntityRef::game_event
+    Side: server.
+handle:EntityRef::leashable
+    Side: server.
+handle:EntityRef::move_by
+    Side: server.
+handle:EntityRef::portal_cooldown
+    Side: server.
+handle:EntityRef::run_command
+    Side: server.
+handle:EntityRef::set_collision_exclusions
+    Side: server.
+handle:EntityRef::set_custom_name
+    Side: server.
+handle:EntityRef::set_leashable
+    Side: server.
+handle:EntityRef::set_portal_cooldown
+    Side: server.
+handle:EntityRef::set_rotation_for
+    Side: server.
+handle:EntityRef::set_saved
+    Side: server.
+handle:EntityRef::spawn_at_location
+    Side: server.
+handle:EntityRef::sprint_particles
+    Side: client.
+handle:EntityRef::teleport_to
+    Side: server.
+handle:EntityRef::teleport_to_level
+    Side: server.
+handle:ExplosionDestroyError::MAX_POSITIONS
+    The most positions one call takes.
+handle:FireworkShape::from_name
+    Decode a component shape name; vanilla uses the small ball for unknown names.
+handle:FluidBoxOptions::new
+    The stack's own tint, `render_bottom` and `uv_shrink_ratio`. The draw call checks the ratio.
+handle:FluidIngredient::test
+    `FluidIngredient.test`: the stack's fluid among the ones the source
+handle:FluidState::matches
+    Match carried vanilla properties locally. Unknown names or noncanonical values
+handle:GameTestFunctions::resolve
+    Resolve once when a test definition loads. The callback remains owned by that definition.
+handle:GoalContext::mob
+    The mob this goal runs on, a fresh handle each call: valid until the
+handle:GuiEntityView::is_drawable
+    Whether the view can be drawn: a non-empty box, a positive size, all finite.
+handle:HostSide::reborrow
+    Borrows this side's host again for a shorter call.
+handle:Ingredient::item_keys
+    Resolve exact membership once per load/reload for local matching in mod memory.
+handle:InsideEffects::absorb_step
+    Commit another collector's current step into this one: a staged callback
+handle:InsideEffects::advance_step
+    `advanceStep`: flush the current step when the walk reaches a new one. The walk
+handle:InsideEffects::take_planned
+    `applyAndClear`: flush the last step and take the whole plan, in order. The
+handle:InstanceGroupRef::set_group_transform
+    Atomically replace the row-major 3x4 group pose (identity by default).
+handle:InstanceGroupRef::set_len
+    Atomically change the drawn length. Unwritten slots contain identity, full-bright copies.
+handle:InstanceGroupRef::write
+    Atomically overwrite a range, extending length up to reserved capacity.
+handle:ItemComponentEnergy::new
+    Energy in `component` of the item at `place`, up to `capacity` (at most `i32::MAX`, an
+handle:ItemEntityRef::set_target
+    Side: server.
+handle:ItemPlace::exchange
+    Takes `amount` of what is here and puts as many of `resource` in their place
+handle:ItemResource::attack_damage_bonus
+    Preview the stack's attack bonus against `target`, including enchantments and mace
+handle:ItemResource::enchant_randomly
+    Roll compatible enchantments from the named enchantment tag with the active server
+handle:ItemResource::tooltip
+    Inventory tooltip lines, with explicit advanced and creative flags and the client's
+handle:LegacyRandom::finish_lane
+    The lane has run all its items: no other lane waits for it any more.
+handle:LevelRef::add_water_ticket
+    Side: server.
+handle:LevelRef::award_experience
+    Side: server.
+handle:LevelRef::biome_properties
+    Side: both.
+handle:LevelRef::capability_generation
+    Side: server.
+handle:LevelRef::check_light
+    Side: server.
+handle:LevelRef::delete_chunks
+    Side: server.
+handle:LevelRef::delete_chunks_with_backup
+    Side: server.
+handle:LevelRef::destroy_block
+    Side: server.
+handle:LevelRef::entities_in
+    Side: both.
+handle:LevelRef::entity_ticking
+    Side: server.
+handle:LevelRef::explode
+    Side: server.
+handle:LevelRef::explosion_destroy_blocks
+    Side: server.
+handle:LevelRef::explosion_resistances
+    Side: server.
+handle:LevelRef::fill_biome
+    Side: server.
+handle:LevelRef::fluid_tick
+    Side: server.
+handle:LevelRef::game_event
+    Side: server.
+handle:LevelRef::generate_chunk
+    Side: server.
+handle:LevelRef::global_level_event
+    Side: server.
+handle:LevelRef::has_water_ticket
+    Side: server.
+handle:LevelRef::invalidate_capabilities
+    Side: server.
+handle:LevelRef::item_entities
+    Side: server.
+handle:LevelRef::pickup_fluid
+    Side: server.
+handle:LevelRef::place_fluid
+    Side: server.
+handle:LevelRef::pop_resource
+    Side: server.
+handle:LevelRef::ray_trace_entities
+    Side: server.
+handle:LevelRef::regenerate_chunks
+    Side: server.
+handle:LevelRef::relight_chunks
+    Side: server.
+handle:LevelRef::request_chunk
+    Side: server.
+handle:LevelRef::request_save
+    Side: server.
+handle:LevelRef::saved_chunk_modified
+    Side: server.
+handle:LevelRef::send_particles_at
+    Side: server.
+handle:LevelRef::set_break_progress
+    Side: server.
+handle:LevelRef::set_spawn_limit
+    Side: server.
+handle:LevelRef::set_ticks_per_spawn
+    Sets how many ticks pass between one category's natural spawn passes (Paper's
+handle:LevelRef::set_weather
+    Side: server.
+handle:LevelRef::set_world_border_center
+    Side: server.
+handle:LevelRef::set_world_border_size
+    Side: server.
+handle:LevelRef::should_tick_blocks_at
+    Side: server.
+handle:LevelRef::spawn_entity
+    Side: server.
+handle:LevelRef::spawn_item
+    Side: server.
+handle:LevelRef::spawn_mob
+    Side: server.
+handle:LevelRef::update_from_neighbour_shapes
+    Side: server.
+handle:LevelRef::update_shape
+    Side: server.
+handle:LevelRef::use_item_on_block
+    Side: server.
+handle:LimitingEnergyHandler::new
+    `inner`, limited to `max_insert` in and `max_extract` out per call.
+handle:LivingRef::add_effect
+    Side: server.
+handle:LivingRef::apply_consume_effect
+    Side: server.
+handle:LivingRef::drop
+    Side: server.
+handle:LivingRef::equipment
+    Side: both.
+handle:LivingRef::gliding_ticks
+    Side: both.
+handle:LivingRef::is_gliding
+    Side: both.
+handle:LivingRef::random_teleport
+    Side: server.
+handle:LivingRef::set_arrow_removal_ticks
+    Side: server.
+handle:LivingRef::set_equipment
+    Side: server.
+handle:LivingRef::set_item_use_remaining
+    Side: server.
+handle:LivingRef::set_riptiding
+    Side: server.
+handle:LivingRef::stop_gliding
+    Side: server.
+handle:LootDrops::weapon_item
+    Vanilla's `DamageSource.getWeaponItem` for this death. Arrows return the
+handle:MenuRef::click
+    Side: client.
+handle:MenuRef::slot_kinds
+    Side: client.
+handle:MobRef::attack
+    Side: server.
+handle:MobRef::can_pick_up_loot
+    Side: server.
+handle:MobRef::move_to_path
+    `PathNavigation.moveTo(Path, speed)`: follow a path the mod computed.
+handle:MobRef::remove_goal
+    Side: server.
+handle:MobRef::set_can_pick_up_loot
+    Side: server.
+handle:MobRef::zombify
+    `AbstractPiglin.finishConversion`, as a mod starts it: the piglin turns into a zombified piglin in its
+handle:ModBlockEntityView::set_client_update_fields
+    Replace the one-shot fields the block's next change sends clients; an empty compound
+handle:ModHookCost::new
+    `calls` calls of `hook` in `mod_id` that took `nanos`.
+handle:ModelInstance::new
+    One copy. The draw call checks finiteness, light range and the view budget.
+handle:PackageDependency::side
+    Applicable installation side; an integrated server is a client installation.
+handle:PacketCount::new
+    A count of `packets` packets of `bytes` in all, with id `id`.
+handle:PayloadReader::length
+    A VarInt length or count of at most `limit`. A negative one and one
+handle:PayloadReader::nested
+    Reads one level down, refusing past [`PAYLOAD_MAX_DEPTH`]. A codec of
+handle:PayloadReader::new
+    Reads `body` with [`PAYLOAD_DECODE_BUDGET`] bytes of allocation.
+handle:PayloadReader::with_budget
+    Reads `body`, letting its value allocate at most `budget` bytes.
+handle:PlayerRef::abilities
+    Side: both.
+handle:PlayerRef::add_exhaustion
+    Side: server.
+handle:PlayerRef::ambient_mood
+    Side: client.
+handle:PlayerRef::back_mod_menu_slots
+    Side: server.
+handle:PlayerRef::ban_until
+    Side: server.
+handle:PlayerRef::can_harm
+    Side: server.
+handle:PlayerRef::crafting_changed
+    Side: server.
+handle:PlayerRef::disconnect
+    Side: server.
+handle:PlayerRef::drop_stack
+    Side: server.
+handle:PlayerRef::give_levels
+    Side: server.
+handle:PlayerRef::give_stack
+    Side: server.
+handle:PlayerRef::has_correct_tool_for_drops
+    Side: both.
+handle:PlayerRef::hide_node
+    Side: server.
+handle:PlayerRef::permission_level
+    Side: server.
+handle:PlayerRef::place_block
+    Side: server.
+handle:PlayerRef::play_sound
+    Side: server.
+handle:PlayerRef::respawn
+    Side: server.
+handle:PlayerRef::send_payload
+    Side: server.
+handle:PlayerRef::send_sidebar
+    Side: server.
+handle:PlayerRef::set_chunk_areas
+    Side: server.
+handle:PlayerRef::set_client_entity_equipment
+    Side: server.
+handle:PlayerRef::set_inventory_slot
+    Numbers: 0..35 main (0..8 hotbar), 36..39 feet to head, 40 offhand,
+handle:PlayerRef::set_list_name
+    Side: server.
+handle:PlayerRef::set_profile_property
+    Side: server.
+handle:PlayerRef::set_statistics
+    Side: server.
+handle:PlayerRef::set_time
+    Side: server.
+handle:PlayerRef::show_dialog
+    Side: server.
+handle:PlayerRef::spectator_target
+    Side: server.
+handle:PlayerRef::statistics
+    All of the player's statistics as `ServerStatsCounter.toJson` writes their
+handle:PlayerRef::take_packet_counts
+    Side: server.
+handle:PlayerRef::trigger_criterion
+    Side: server.
+handle:PlayerRef::trigger_item_used_on_block
+    Side: server. Fires only `item_used_on_block` with `original`.
+handle:PlayerRef::within_entity_reach
+    Side: both.
+handle:PosedParts::iter
+    The parts the model has, in [`HumanoidPart::ALL`]'s order.
+handle:ProfileCost::new
+    `name` ran `calls` times for `nanos`.
+handle:RaidRef::raiders
+    Side: server.
+handle:RecipeBookLayout::validate
+    Check role indices against the content menu's container slot count.
+handle:RecipeBookTypeKey::is_registered
+    Whether this process has installed this identity in its frozen registry.
+handle:Registrar::entity_tick_each_entity
+    Request that `entity_tick_pre` and `entity_tick_post` fire right around every ticking
+handle:Registrar::register_dimension
+    Register dimension `name` (`pocket` or `mymod:pocket`) once at startup:
+handle:Registrar::register_entity_selector
+    Register selector token `name` (`allies` gives `@allies`), once, from `Hooks::register`.
+handle:Registrar::register_preset_spawn_center
+    Register the starting column of the initial Overworld spawn search for
+handle:Registrar::register_structure_type
+    Register structure type `name` (`tower` or `mymod:tower`), the way
+handle:Registrar::replace_level_generator
+    Let the chunk generator `generator` (a name given to `register_chunk_generator`: `world` or
+handle:Registrar::set_capability_proxyable
+    Mark whether forwarding this capability to another block is safe. Unmarked keys are
+handle:RegistrationContext::instance_dir
+    The instance directory captured before registration, identically on native
+handle:RegistrationContext::refuse
+    Refuse this mod's registration with a diagnostic, without panicking.
+handle:ServerReloadContext::list
+    Converted IDs, across all namespaces, in deterministic resource-ID order.
+handle:ServerReloadListeners::add_retained_listener
+    Register a listener whose object is also kept in the reload resources, as
+handle:StartupProgress::set
+    `done` of the bar's steps are done; more than its steps reads as all of them.
+handle:StatePredicate::constraints
+    Explicit property requirements; all must match, but omitted properties are unrestricted.
+handle:Tag::from_network_bytes
+    Decode one nameless network root and return its consumed byte count.
+handle:TerrainModelOptions::with_uv_shrink_ratio
+    The same options with UVs shrunk by `ratio`. The draw call checks it.
+handle:TextEdit::key
+    `EditBox.keyPressed`'s editing keys. True when the key edits or moves (the caller then
+handle:ToClient::send_in_level
+    Queue `value` to every online player in `level` in one host call.
+handle:ToClient::send_near
+    Queue `value` to every online player in `level` within `radius` blocks of `center`
+handle:ToClient::send_tracking_chunk
+    Queue `value` to every online player watching `chunk` in one host call.
+handle:ToClient::send_tracking_entity
+    Queue `value` to every online player tracking `entity` in one host call.
+handle:WaterTicket::remove
+    Side: server.
+handle:client::widgets::Widgets::key_pressed
+    A key went down (or repeated), named as `screen_key_pressed_pre` names it
+handle:item::item_stack::ItemStack::remove
+    Remove an override, releasing the patch allocation when its last entry is removed.
+handle:item::item_stack::ItemStack::set
+    Replace a component value. Only stacks with a patch allocate component storage.
+handle:text::Text::plain
+    The characters of this component and its children, with no styling, as Adventure's
+handle:text::Text::render
+    The component as plain text on a server, styles dropped: a translation takes its
+handle:wire::Reader::bounded
+    Read one value from at most `max_bytes`, preserving the enclosing reader's depth and
+handle:wire::Reader::list_with
+    A normal Wire list, with its element cap checked before allocating storage. `read`
+handle:wire::Reader::take_len
+    A length read before `items` values of at least `min` bytes each: refused when the rest
+handle:wire::Writer::clear
+    Empties it, keeping its allocation and resetting any per-call error and byte limit.
+handle:wire::Writer::error
+    The first encoding failure; callers refuse the call rather than sending partial bytes.
+handle:wire::Writer::into_bytes
+    The bytes written, leaving the writer's storage to the caller.
+handle:wire::Writer::limit
+    Bound this call's encoded bytes. A refusal is recorded before any growth or copy.
+hook:add_client_reload_listeners  (NeoForge: AddClientReloadListenersEvent)
+    Register client asset reload listeners before a reload stages its
+hook:add_server_reload_listeners  (NeoForge: AddServerReloadListenersEvent)
+    Register server data reload listeners after packs are selected. The
+hook:adjacent_block_path_type  (NeoForge: IBlockExtension.getAdjacentBlockPathType)
+    The optional contribution of the neighbour `event.state` at `event.pos`
+hook:analog_output  (NeoForge: none (vanilla BlockBehaviour.getAnalogOutputSignal; NeoForge adds no event or extension for it))
+    `BlockState.getAnalogOutputSignal`: the signal a comparator reads from
+hook:anvil_craft_post  (NeoForge: AnvilCraftEvent.Post)
+    A player took an anvil's result at `pos` and the levels, inputs and anvil wear are done (`AnvilCraftEvent.Post`); a broken anvil is already air. `craft` holds the inputs and the result as they were before. Not called when `anvil_craft_pre` cancelled.
+hook:arm_pose_transform  (NeoForge: HumanoidModel.ArmPose)
+    Apply a registered pose (`HumanoidModel.ArmPose`'s transformer).
+hook:armor_hurt  (NeoForge: ArmorHurtEvent)
+    Armor is about to take durability damage from a hit (NeoForge's
+hook:armor_stand_manipulate  (NeoForge: none (Bukkit's PlayerArmorStandManipulateEvent))
+    A player takes an item from an armor stand or puts one on it
+hook:biome_colors  (NeoForge: none (NeoForge adds ColorResolvers with RegisterColorHandlersEvent.ColorResolvers; it does not retint a biome's own colours))
+    Change the colours of `biome` (`minecraft:plains`) on this client: the
+hook:block_entity_client_tick  (NeoForge: none (vanilla BlockEntityTicker from EntityBlock.getTicker with the client level; NeoForge adds no event))
+    A client tick of this client's copy of the mod block entity at `pos`
+hook:block_entity_client_ticks  (NeoForge: none (vanilla EntityBlock.getTicker with the client level; NeoForge adds no event or extension for it))
+    Whether block `block`'s block entity ticks on the client
+hook:block_entity_data_received  (NeoForge: none (post-merge notice; IBlockEntityExtension.onDataPacket and handleUpdateTag are related loading paths, not counterparts))
+    The synchronized `tag` has been merged into this client's block entity.
+hook:block_entity_on_load  (NeoForge: IBlockEntityExtension.onLoad)
+    The mod block entity `entity` has been added to its level, with saved
+hook:block_entity_render_bounding_box  (NeoForge: IBlockEntityRendererExtension.getRenderBoundingBox)
+    Where the mod block entity at `pos` draws, for culling
+hook:block_entity_scene_tick
+    Tick a screen scene's copy, never a level's block entity. Implement this on a Part
+hook:block_entity_tick  (NeoForge: none (vanilla BlockEntityTicker; NeoForge adds no event or extension for it))
+    A server tick of the block entity at `pos`, in vanilla's order among
+hook:block_entity_type_add_blocks  (NeoForge: BlockEntityTypeAddBlocksEvent)
+    Extend existing types' valid blocks (NeoForge `BlockEntityTypeAddBlocksEvent`).
+hook:block_entity_view_distance  (NeoForge: none (vanilla BlockEntityRenderer.getViewDistance; NeoForge adds no event or extension for it))
+    How far from the camera the mod block entity of block `block` draws, in blocks
+hook:block_path_type  (NeoForge: IBlockExtension.getBlockPathType)
+    The optional classification of `event.state` at `event.pos`
+hook:block_render_visibility  (NeoForge: none (Horizon-only; NeoForge has no counterpart))
+    Hides a block state from the mesher: set `event.hidden` and the state draws nothing, as if its blocks were air. Its neighbours' faces toward it show, it no longer hides what is behind it, and its fluid layer and block entity are not drawn; light, collision and the server are untouched. The answer depends on the state alone and is resolved at mesh time, never per frame: the game asks once for every state when the client joins a world, and again for every state each time a mod calls `ClientHost::refresh_render_visibility` (a toggle, an ore scanner). Attach the part to vanilla blocks with `block_part_tag`. With no mod answering, the mesher pays nothing.
+hook:block_signal  (NeoForge: none (vanilla BlockBehaviour.getSignal and getDirectSignal; NeoForge adds no event or extension for it))
+    The redstone signal the block `state` at `pos` gives on its `face`, the
+hook:block_step_on  (NeoForge: none (vanilla Block.stepOn; NeoForge adds no event or extension for it))
+    `Block.stepOn` for a mod block, on its authoritative server level.
+hook:bounce_on  (NeoForge: none (vanilla Block.bounceOn; IBlockExtension.getBounceRestitution only returns a factor))
+    An entity bounced off a block state this part is attached to (`Block.bounceOn`), after falling `event.fall_distance` blocks. It fires only when the entity bounced, just before vanilla sets its movement. `event.movement` is the movement the bounce leaves it (`x`, `y`, `z`): change it to change what the entity keeps. It runs inside the entity's move, on the level random host: it reads blocks and draws the level's random in vanilla's order, but writes nothing. Players and mobs bounce here; dropped items and the other entities do not.
+hook:bounce_restitution  (NeoForge: IBlockExtension.getBounceRestitution)
+    An entity landed on a block state this part is attached to and asks its restitution
+hook:break_block  (NeoForge: BreakBlockEvent)
+    A player breaks the block `state` at `pos`, once the game allowed it
+hook:build_creative_mode_tab_contents  (NeoForge: BuildCreativeModeTabContentsEvent)
+    The stacks a mod adds to the creative tab `tab` (`minecraft:ingredients`, or another mod's
+hook:camera_pose  (NeoForge: ViewportEvent.ComputeCameraAngles)
+    The camera this frame is drawn from, `partial` ticks past the last tick, after vanilla
+hook:camera_roll  (NeoForge: ViewportEvent.ComputeCameraAngles)
+    The roll of the camera this frame is drawn from, in degrees about its view direction,
+hook:camera_submersion
+    Camera submersion fog type (`Camera.getFluidInCamera`), checked before fog and camera
+hook:camera_type_cycle  (NeoForge: none (NeoForge has no camera type event))
+    `key.togglePerspective` (F5) is cycling the window's camera type (`Minecraft.handleKeybinds`
+hook:can_be_connected_to  (NeoForge: IBlockExtension.canBeConnectedTo)
+    On an authoritative server, whether the block `state` at `pos` lets the fence, wall, or
+hook:can_entity_destroy  (NeoForge: IBlockExtension.canEntityDestroy)
+    On an authoritative server, whether `entity` may destroy the block `state` at `pos`
+hook:can_equip  (NeoForge: IItemExtension.canEquip)
+    NeoForge's `IItemExtension.canEquip`: may `stack` go into the equipment
+hook:can_grindstone_repair  (NeoForge: IItemExtension.canGrindstoneRepair)
+    NeoForge's `IItemExtension.canGrindstoneRepair`: does the grindstone repair `stack` as
+hook:can_survive  (NeoForge: none (vanilla BlockBehaviour.canSurvive; NeoForge adds no event or extension for it))
+    On an authoritative server, `BlockState.canSurvive` for `state` at
+hook:can_survive_v2  (NeoForge: none (vanilla BlockBehaviour.canSurvive; NeoForge adds no event or extension for it))
+    `can_survive` again, for the world generation of the server: while a feature places
+hook:chat_history_capacity
+    Extend the three local chat histories: retained messages, wrapped display lines, and
+hook:chat_recipient  (NeoForge: none (NeoForge sends a chat line to every player; it has no per-receiver event))
+    A public chat line from `sender` (`sender_name`) is about to reach the placed player
+hook:client_information_updated  (NeoForge: ClientInformationUpdatedEvent)
+    NeoForge's `ClientInformationUpdatedEvent`: a server player's client sent new
+hook:client_setup  (NeoForge: FMLClientSetupEvent)
+    NeoForge's `FMLClientSetupEvent`: the client has started. It fires once per game
+hook:client_stopping  (NeoForge: ClientStoppingEvent)
+    The client is closing: it fires once per game process, on the render thread,
+hook:compute_fov  (NeoForge: ViewportEvent.ComputeFov)
+    World field of view, after normal calculation and zoom and before projection/Nausea.
+hook:config_loading  (NeoForge: ModConfigEvent.Loading)
+    A registered config was read (`ModConfigEvent.Loading`): `config`
+hook:connection_accepted  (NeoForge: none (NeoForge has no connection event), Paper: none (Paper has no event before the handshake))
+    A server's listener accepted a connection and has read nothing from it
+hook:consume_effect  (NeoForge: none (runtime ConsumeEffect.apply; RegisterEvent registers effect types, not invocations))
+    A consumable's effect of a mod's own kind: the item's `on_consume_effects`
+hook:container_click  (NeoForge: none (NeoForge has no event for a container click))
+    Paper's `InventoryClickEvent` for a click in the player's own inventory menu (`window` 0)
+hook:container_opened  (NeoForge: none (not NeoForge's PlayerContainerEvent.Open: this hook can cancel the opening))
+    A player opens one of the game's own menus (`ServerPlayer.openMenu`; the
+hook:contents_changed  (NeoForge: none (Container.setChanged has no bus event))
+    A server-only, non-cancellable backing-block notice at Container.setChanged / BlockEntity.setChanged, after the write and before dirty/comparator updates. Game-held vanilla container transactions coalesce implicit notices at root commit. Explicit mod-issued set_changed notifies immediately, even for equal contents and inside a transaction; the notice survives abort. Raw mod-owned storage writes and restores synthesize no notice. Nested writes to the backing block whose notice is active still apply but do not re-enter its notice; another block notifies normally. Double containers notify each backing component, not the other half merely refreshed for comparators. Vehicle/menu placeholder coordinates are excluded. Replaces the Create port positional contents_changed mixin for depot, package and schematic storage; there is no matching NeoForge bus event.
+hook:controller_look
+    Replaces gameplay right-stick shaping for this frame, before the stock radial dead zone,
+hook:controller_move
+    Replaces gameplay left-stick shaping for this on-foot local player tick, before the stock
+hook:creative_slot  (NeoForge: none (vanilla ServerGamePacketListenerImpl.handleSetCreativeModeSlot; NeoForge adds no event or extension for it))
+    A creative-mode player sets a slot of their inventory from the
+hook:custom_spawner_tick  (NeoForge: ModifyCustomSpawnersEvent)
+    `CustomSpawner.tick` for a spawner a mod added with `modify_custom_spawners`: the level
+hook:damage_item  (NeoForge: IItemExtension.damageItem)
+    `IItemExtension.damageItem`: the wear `stack` is about to take
+hook:data_map_types  (NeoForge: RegisterDataMapTypesEvent)
+    The server is assembling its data tables, as for
+hook:data_pack_files  (NeoForge: AddPackFindersEvent)
+    The server is assembling its data tables from the world's data packs
+hook:difficulty_changed  (NeoForge: DifficultyChangeEvent)
+    The server's difficulty changed, from `from` to `to` (`peaceful`,
+hook:dispense_item  (NeoForge: none (vanilla DispenserBlock.getDispenseMethod; NeoForge adds no event or extension for it))
+    `DispenserBlock.getDispenseMethod`: choose a behaviour for any item,
+hook:dispense_method  (NeoForge: none (vanilla DispenserBlock.getDispenseMethod; NeoForge adds no event or extension for it))
+    `DispenserBlock.getDispenseMethod`, before the item's `dispense_item`:
+hook:dispenser_acts  (NeoForge: none (vanilla DispenserBlock.getDispenseMethod; NeoForge adds no event or extension for it))
+    A dispenser at `pos` in `dimension`, facing `facing`, is about to act on
+hook:effect_particle_modification  (NeoForge: EffectParticleModificationEvent)
+    NeoForge's `EffectParticleModificationEvent`, vanilla's `LivingEntity.updateSynchronizedMobEffectParticles`: asked for each active effect `effect` of the living entity `entity` (a [`LivingRef`], a mob or a player), the ones vanilla hides included, as the server is about to send their swirls in its synched data (`DATA_EFFECT_PARTICLES`, `DATA_EFFECT_AMBIENCE_ID`). `original_particle` is vanilla's for the effect: an `entity_effect` in its colour (alpha 38 of 255 when ambient), the omens' own particles. `particle` starts as it: replace it, or set it to `None` to go back to the original. `visible` starts as the effect's own: set it to show a hidden effect's swirl or hide a visible one. The visible effects' particles are sent in the order the effects are kept; particles that need a block state, and item, trail and vibration particles, can't be sent and are left out. A mod's own particle (`ParticleOptions::simple` with its registered `ParticleKey`) goes only to Horizon clients: the others get the list without it. Whether the swirls are ambient (drawn fainter and rarer) follows from the answers as vanilla's `areAllEffectsAmbient` does: a visible effect that is not ambient makes it false, an effect a mod made visible counts as visible and one it hid doesn't, and it is true when none is visible. Asked when the entity's effects change (one is added, removed, or changes its amplifier, visibility or ambience), as vanilla recomputes them only then, and only while a mod listens; the answers are sent until the next change. The window's own player draws its swirls from its own effects, not from these answers. Server-side.
+hook:enchant_effect  (NeoForge: RegisterEvent)
+    A `minecraft:post_attack` effect of a mod's own kind, on a mob a
+hook:enchant_power_bonus  (NeoForge: IBlockExtension.getEnchantPowerBonus, IBlockStateExtension.getEnchantPowerBonus)
+    The enchanting power the block `state` at `pos` gives the enchanting table at
+hook:enchanted_block_loot  (NeoForge: EnchantedBlockLootEvent)
+    NeoForge's `EnchantedBlockLootEvent`: a block's loot table is reading the level of `enchantment` on `tool` to decide what `state` at `pos` drops, in `ApplyBonusCount.run` or `BonusLevelTableCondition.test`. `level` starts as the tool's level, after `get_enchantment_level`; what is left in it is what that one count or condition uses, and the tool keeps its own. A `u32` can't be negative, the case `setEnchantmentLevel` refuses; one above 1024 counts as 1024, as vanilla's levels stop at 255 and a level sizes a formula's loop. `tool` is none for an empty hand or a break with no tool, and the read is still asked, at level 0. `entity` is `LootContextParams.THIS_ENTITY`: the player mining, the mob breaking the block, the blast's direct source (primed TNT, TNT cart, exploding mob, fireball, wither skull, end crystal), the enderman whose carried block drops, the source of `/loot ... mine`, the projectile that broke a chorus flower or a decorated pot, the villager harvesting, the ravager walking through a crop, or none for a break with no entity (a neighbour update, a piston, water, a trident through a speleothem). A boat through a lily pad also gives none, though vanilla names it. Asked once per read, so a table may ask several times per break, or not at all, and the table's draws stay in vanilla's order. It runs inside the roll, so it gets the read-only level host: no writes, no draws, and `entity` is a handle a listener can keep and compare but not read until it has a `Host`. Authoritative servers only. Use `get_enchantment_level` when the block doesn't matter. Tick-time effect: one `listened` test per roll when no mod listens.
+hook:ender_pearl_teleport  (NeoForge: EntityTeleportEvent.EnderPearl)
+    A server player's or mob's ender pearl is about to teleport its `owner`
+hook:entity_enter_love_mode  (NeoForge: none (NeoForge has no such event))
+    A mob entered love mode after player interaction. `player` is the
+hook:entity_entering_section  (NeoForge: EntityEvent.EnteringSection)
+    `entity` moved from the 16x16x16 section `old_section` into `new_section` (NeoForge's
+hook:entity_inside  (NeoForge: none (vanilla Block.entityInside; NeoForge adds no event or extension for it))
+    An entity's block sweep crossed a block state this part is attached to (`Block.entityInside`), and the part is told mid-sweep, where vanilla runs the block's own `entityInside`. `event.precise` is `Entity.checkInsideBlocks`' flag: the entity moved nearly a block, or its box at the target touches the block. It runs inside the entity's move, on the level random host: it reads blocks and, on the server, draws the level's random in vanilla's order, interleaved with the vanilla blocks the same walk visits; only writes are restricted to the event. `event.apply` queues one of the five `InsideBlockEffectType`s, `event.run_before`/`event.run_after` queue a typed entity write around one, and `event.request` asks for a level write that lands at the touched block once the entity's batch has ticked, if the block is still the state it touched — the same contract as a landing write, whose complete batch is checked before queuing and an invalid state refuses all writes and sibling outputs. The queued entity writes apply to the swept entity inside its own tick, in `StepBasedCollector` order, and stop when it dies; on the server, a `Hurt` whose source the entity table answers `Taken` for (its list is lifted that moment) is refused with a typed error, not a retry and not a panic. Fires for players, mobs, items and projectiles alike, each on the shared walk inside its own tick or batch.
+hook:entity_interact  (NeoForge: PlayerInteractEvent.EntityInteract)
+    A player right-clicks, in the level `dimension` (a `&str`), the entity `entity` (`Entity.getId`) of type
+hook:entity_invulnerability_check  (NeoForge: EntityInvulnerabilityCheckEvent)
+    Decide whether an entity is invulnerable to this specific damage source
+hook:entity_join_level  (NeoForge: EntityJoinLevelEvent)
+    An entity joins the server level `dimension` (NeoForge's
+hook:entity_leave_level  (NeoForge: EntityLeaveLevelEvent)
+    An entity leaves the server level `dimension` (NeoForge's
+hook:entity_mob_griefing  (NeoForge: EntityMobGriefingEvent)
+    May `entity` change the world? (NeoForge's `EntityMobGriefingEvent`,
+hook:entity_move  (NeoForge: none (fork addition; see travel-and-move.md, #2308))
+    One physical `Entity.move` invocation (arismoko/horizon#2414, design arismoko/horizon#2308, the
+hook:entity_place  (NeoForge: BlockEvent.EntityPlaceEvent, NeoForge: BlockEvent.EntityMultiPlaceEvent)
+    `BlockEvent.EntityPlaceEvent` (and `EntityMultiPlaceEvent`, which extends it): `placer` set the block `state` at `pos` against `placed_against`, before it is written. `placer` is the player for `BlockItem.place` (before the stack shrinks), or the mob for an enderman putting its carried block down and a snow golem's trail; `None` is reserved for a placement with no entity. `placement` is `Single`, or `Multi` with every block the placement writes (a bed's foot and head, a door's halves, a tall plant), where `state` and `pos` stay the primary block (the foot, the lower half). For players, `placed_against` is the state adjacent to the primary placement position opposite the clicked face, including when the clicked block is replaceable. For mobs it is the state below the placement. Cancel stops the whole placement: no block is written, the stack is kept and an enderman keeps carrying its block. Server-side. Diverges from upstream: replaces the listen-only `place_block`; a mod that stopped placements by claiming `native_use_on` cancels here.
+hook:entity_size  (NeoForge: EntityEvent.Size)
+    An entity's size was recalculated (NeoForge's `EntityEvent.Size`, vanilla's
+hook:entity_tick_pre  (NeoForge: EntityTickEvent.Pre)
+    An entity of type `kind` (`minecraft:zombie`, `minecraft:item`) with ID `entity` is
+hook:entity_toggle_glide  (NeoForge: none (NeoForge has no such event))
+    A guest's fall flying state changed on the server. The change has
+hook:entity_travel_to_dimension  (NeoForge: EntityTravelToDimensionEvent)
+    `entity` is about to travel to the level `dimension` (NeoForge's
+hook:explosion_start  (NeoForge: ExplosionEvent.Start)
+    A server explosion is about to happen (`ExplosionEvent.Start`, in
+hook:extend_poi_types  (NeoForge: ExtendPoiTypesEvent)
+    Add block states to an existing POI type (NeoForge `ExtendPoiTypesEvent`): a mod's
+hook:farmland_trample  (NeoForge: BlockEvent.FarmlandTrampleEvent)
+    Called on the server before a landing converts farmland to its base block. It is given the loop `context` of the side that ticks the entity (its registries, settings and mod list); it fires inside the tick's own landing, before the block is written, so it takes no `Host`.
+hook:finalize_spawn  (NeoForge: FinalizeSpawnEvent)
+    NeoForge's `FinalizeSpawnEvent`: the new mob of type `kind` is at `pos` and `Mob.finalizeSpawn` (equipment, attributes, variants, the class's own setup) is about to run for `reason`. `spawner` is the spawner block for a spawner or trial spawner spawn, none otherwise (a minecart spawner too). `difficulty` is the local difficulty finalization reads: change it to change what the mob gets. There are two cancels. Return `Flow::Cancel` to skip finalization: no finalizeSpawn runs, and the mob still spawns uninitialised (no equipment, attributes or class setup). Set `spawn_cancelled` to stop the spawn: no mob is added and finalization does not run. It draws nothing itself; skipped finalization skips its draws, and with no listener or an untouched event the draws are vanilla's. Fired only where vanilla 26.3 calls `finalizeSpawn` on a mob the game makes, with vanilla's `reason` at that call: natural spawning, chunk generation's animals, spawners, trial spawners, patrols, raids and sieges, zombie reinforcements, a cat spawner's cat, phantoms, jockeys, `/summon` and `/raid`, spawn eggs and dispensers, the nether portal's piglin (`Structure`), a skeleton trap's horse and riders, an evoker's vexes and wandering traders. A conversion fires with `Conversion`, and a cancel there leaves the converted mob as it is. Not fired where vanilla creates the mob without `finalizeSpawn`: breeding and a baby from a spawn egg, an infested block's or effect's silverfish, a thrown egg's chick, a thrown pearl's endermite, a hatching egg's turtle, sniffer or tadpole, a copper golem built from blocks, a slime from the oozing effect and a lightning trap's horse. Nor for entities loaded from disk or structure mobs placed by world generation. `mob` is the mob itself, not yet in a level: read it through the host (`mob.kind(host)`, `mob.equipment(host, slot)`, `mob.attribute_base(host, id)`) and change it through `edits` (`edits.set_equipment(mob, slot, item)`, `edits.set_attribute_base(mob, id, base)`, tags and the custom name); the handle and the editor reach only this mob, and after the hook returns the handle answers `Expired`. Listeners run before finalization: finalization's own rolls (equipment, attribute bonuses, variants) still run after them and overwrite what a listener put in the same slot or attribute; `Flow::Cancel` keeps every edit, since no finalization follows. A mob finalization itself makes (a chicken jockey's chicken, a zombie horse's rider) is lent with its own handle. `group` is the pack's spawn group data (`SpawnGroupData`, `SpawnGroup`): what the listener leaves there is what finalization reads for this mob. Every site this hook fires at hands it `None`: the game threads no group data through a live pack; chunk generation's animals share it only inside the generator, out of the hook's reach. The host is the read-only one, and `edits` changes nothing but this mob: listeners run on replayed ticks, so they must be pure functions of their inputs and edit only `mob` and `group`. Server-side.
+hook:fluid_tick  (NeoForge: none (NeoForge has no such event))
+    The fluid at `pos` is about to run its scheduled tick (`FlowingFluid.tick`). `fluid` is
+hook:gather_skipped_attribute_tooltips  (NeoForge: GatherSkippedAttributeTooltipsEvent)
+    `GatherSkippedAttributeTooltipsEvent`: the attribute modifiers a stack's tooltip leaves out
+hook:general_entity_tick  (NeoForge: none (vanilla Entity.tick has no part-scoped counterpart; NeoForge's EntityTickEvent is the global pre/post pair))
+    The authoritative tick of one general entity row of type `kind`
+hook:get_enchantment_level  (NeoForge: GetEnchantmentLevelEvent)
+    `GetEnchantmentLevelEvent`: the enchantments gameplay sees on `stack`,
+hook:get_enchantment_level_for  (NeoForge: GetEnchantmentLevelEvent)
+    `GetEnchantmentLevelForEvent`: the same enchantment-level read as
+hook:grindstone_place  (NeoForge: GrindstoneEvent.OnPlaceItem)
+    A grindstone at `pos` made its result after its inputs changed, for
+hook:hanging_break  (NeoForge: none (vanilla hanging entity breaking; NeoForge adds no event or extension for it); AttackEntityEvent fires for players only)
+    An item frame (`minecraft:item_frame`, `minecraft:glow_item_frame`) or
+hook:heart_blink  (NeoForge: none (NeoForge has no such event))
+    The local player's vanilla heart blink for this HUD frame. Set `blink` to change only
+hook:hurt_camera  (NeoForge: none (vanilla GameRenderer.bobHurt))
+    Before `GameRenderer.bobHurt` draws a damage or death frame, once for both the world
+hook:hurt_enemy  (NeoForge: none (vanilla Item.hurtEnemy; NeoForge adds no event or extension for it); LivingDamageEvent.Post comes later)
+    A player's hit landed on the mob `entity` of type `kind`
+hook:ingredient  (NeoForge: ICustomIngredient)
+    A recipe ingredient of a mod's own kind: the entry named a type in a
+hook:ingredient_test  (NeoForge: ICustomIngredient)
+    A mod's own ingredient kind, matching a concrete stack at craft time:
+hook:inventory_tick  (NeoForge: none (vanilla Item.inventoryTick; NeoForge adds no event or extension for it); PlayerTickEvent ticks the player, not each stack)
+    A server tick of `stack`, the stack a player carries in `slot`: where
+hook:is_ladder  (NeoForge: IBlockExtension.isLadder)
+    Whether a living entity climbs the block state this part is attached to (`IBlockExtension.isLadder`, which `LivingEntity.onClimbable` asks of the block the entity stands in). `entity` is the climber's id and `pos` the block it stands in; `state` is that block's state. `ladder` starts with vanilla's answer, whether the block is in `#minecraft:climbable`, and a part may set either value: `true` makes the block climbable as a ladder is, `false` refuses it though the tag lists it. A gliding entity (`isFallFlying`) in a `#minecraft:can_glide_through` block, a spectator and a player who is flying are never asked, as vanilla never climbs for them, and an open trapdoor over a ladder climbs as before. Read for the player, the mobs, and the climbing a mod reads through `LivingRef::is_climbing`. It fires on both sides and on the client's replayed ticks, so register the mod on both and keep the listener a pure function of its inputs. It is given the loop `context` of the side that ticks the entity, and takes no `Host`. With no part attached to the state, the owning game checks the hook subscription and prepared API block key before any event conversion, so the cost is one table lookup. Armor stands never ask it. Diverges from upstream: new hook.
+hook:is_not_replaceable_by_pick_action  (NeoForge: IItemExtension.isNotReplaceableByPickAction)
+    NeoForge's `IItemExtension.isNotReplaceableByPickAction`: must a pick (the pick-block
+hook:is_primary_item_for  (NeoForge: IItemExtension.isPrimaryItemFor)
+    NeoForge's `IItemExtension.isPrimaryItemFor`: is `stack`'s item primary for
+hook:item_bar  (NeoForge: none (vanilla Item.isBarVisible/getBarWidth/getBarColor; RegisterItemDecorationsEvent registers decorators, not bar queries))
+    The small bar `GuiGraphicsExtractor.itemDecorations` draws under an
+hook:item_consumption_teleport  (NeoForge: EntityTeleportEvent.ItemConsumption)
+    A server player or fox that ate chorus fruit (or another item with the
+hook:item_durability_cancel  (NeoForge: IItemExtension.damageItem, Paper: PlayerItemDamageEvent)
+    `stack` is about to take `amount` points of wear (`ItemStack.hurtAndBreak`), after
+hook:item_interact_mob  (NeoForge: none (Item.interactLivingEntity))
+    `ItemStack.interactLivingEntity`: after ordinary entity interactions
+hook:item_model_select_property  (NeoForge: RegisterSelectItemModelPropertyEvent)
+    Client-side value of a categorical item model property a mod registered
+hook:item_picked_up_partial  (NeoForge: none (Horizon-only; ItemEntityPickupEvent.Post has no partial-pickup notice))
+    `player` picked up part of a ground stack (`ItemEntity.playerTouch`,
+hook:item_picked_up_post  (NeoForge: ItemEntityPickupEvent.Post)
+    `player` picked up the whole stack of the ground item entity `item`
+hook:level_save  (NeoForge: LevelEvent.Save, Paper: WorldSaveEvent)
+    `dimension`'s level was saved (NeoForge's `LevelEvent.Save`, in
+hook:light_emission  (NeoForge: IBlockExtension.getLightEmission, IBlockStateExtension.getLightEmission)
+    The light the block `state` emits at `pos` in `dimension`
+hook:living_breathe  (NeoForge: LivingBreatheEvent)
+    An entity's breathing this tick (`LivingBreatheEvent`, posted from
+hook:living_damage_post  (NeoForge: LivingDamageEvent.Post)
+    NeoForge's `LivingDamageEvent.Post`: entity `entity` of type `kind` has been hurt by the
+hook:living_damage_pre  (NeoForge: LivingDamageEvent.Pre)
+    NeoForge's `LivingDamageEvent.Pre`: `LivingEntity.actuallyHurt` of entity `entity` of
+hook:living_destroy_block  (NeoForge: LivingDestroyBlockEvent)
+    A mob is about to destroy a block (NeoForge's `LivingDestroyBlockEvent`):
+hook:living_drops  (NeoForge: LivingDropsEvent)
+    Not `loot_drops`: that is the loot-modifier step, which edits
+hook:living_entity_use_item_stop  (NeoForge: LivingEntityUseItemEvent.Stop)
+    NeoForge's `LivingEntityUseItemEvent.Stop`: `entity` lets go of
+hook:living_experience_drop  (NeoForge: LivingExperienceDropEvent)
+    A dying mob or player `entity` of `kind` is about to drop `original`
+hook:living_heal  (NeoForge: LivingHealEvent)
+    A living entity is about to heal. Mods may change the amount or cancel.
+hook:living_incoming_damage  (NeoForge: LivingIncomingDamageEvent)
+    NeoForge's `LivingIncomingDamageEvent`: `LivingEntity.hurtServer`, past its guards (an
+hook:living_jump_power  (NeoForge: none (vanilla LivingEntity.getJumpPower; not LivingEvent.LivingJumpEvent))
+    A living entity's jump power (`LivingEntity.getJumpPower`: jump strength attribute, block jump factor and Jump Boost) is about to be used by `jumpFromGround`. `entity` is its id and `kind` its type; a mod may change `power`. The rabbit's own hop and the player, cube, panda and ordinary mob jumps all pass through it. Fires on both sides, on the client's replayed ticks too, with the loop `context` of the side that ticks the entity (its registries, settings and mod list): register the mod on both, and keep the listener a pure function of its inputs so prediction and the server agree. Beyond NeoForge: there is no counterpart. Diverges from upstream: new hook.
+hook:living_knockback  (NeoForge: LivingKnockBackEvent)
+    NeoForge's `LivingKnockBackEvent`: `LivingEntity.knockback` is about to push entity
+hook:living_shield_block  (NeoForge: LivingShieldBlockEvent)
+    NeoForge's `LivingShieldBlockEvent`: entity `entity` of type `kind`
+hook:loading_overlay_style
+    Edit `style` before the branded loading overlay paints. `phase` distinguishes startup,
+hook:loot_drops  (NeoForge: LivingDropsEvent, BlockDropsEvent)
+    A block broke or a mob died, and `drops` are the items about to drop, in
+hook:loot_function  (NeoForge: RegisterEvent)
+    A loot function of a mod's own kind: the entry named a `type` in a
+hook:loot_table_load  (NeoForge: LootTableLoadEvent)
+    A native mod's hook point (docs/modding/src/how-to/native-mods.md), declared in `hooks/*.rs` with the game's:
+hook:menu_button  (NeoForge: none (NeoForge has no such event; vanilla AbstractContainerMenu.clickMenuButton))
+    A player pressed a mod container's button (`clickMenuButton`), on
+hook:menu_clicked  (NeoForge: none (vanilla AbstractContainerMenu.clicked; NeoForge adds no event or extension for it))
+    A click in a menu a mod opened (`native_open_menu`), which moved
+hook:menu_links  (NeoForge: none (Horizon mod menus expose linked container slots))
+    Containers exposed by linked slots of server player `player`'s open mod menu
+hook:menu_quick_move  (NeoForge: none (a Java menu overrides AbstractContainerMenu.quickMoveStack; no event))
+    A player shift-clicked slot `slot` of the menu of the mod block
+hook:menu_screen  (NeoForge: RegisterMenuScreensEvent)
+    Lay out a content menu opened without a matching mod block, keyed by its
+hook:menu_slot_pickup  (NeoForge: none (vanilla Slot.mayPickup; NeoForge adds no event or extension for it))
+    Whether a slot of a registered vanilla or mod menu gives up the stack it holds
+hook:menu_slot_take  (NeoForge: Slot.onTake (no event))
+    `Slot.onTake`: a click took `taken` out of slot `slot` of the menu `player` has open
+hook:menu_transfer  (NeoForge: none (JEI IRecipeTransferHandler, which each mod implements for its menus))
+    A recipe viewer's "+" on a mod menu (JEI's `IRecipeTransferHandler`):
+hook:minecart_pass  (NeoForge: none (Forge's IBaseRailExtension.onMinecartPass is gone in NeoForge 26.3))
+    A minecart passed over a rail block state this part is attached to (the moment `AbstractMinecart` calls `activateMinecart` on an activator rail, for every rail; Forge's `IBaseRailExtension.onMinecartPass`, which NeoForge 26.3 no longer has, so this hook has no counterpart). `event.entity` is the cart, `event.pos` the rail. With the old minecart physics it fires once per tick the cart is on a rail; with `minecart_improvements` once per track iteration, so a fast cart can pass several times in a tick. It fires after the cart's batch has ticked, not mid-move, so a write the part makes (a velocity change through the cart handle) lands on the stored cart, and a pass whose cart is gone or whose rail changed is dropped. Only a rail state a part listens for is recorded; with no such part nothing is kept. Diverges from upstream: new hook.
+hook:mob_despawn  (NeoForge: MobDespawnEvent)
+    NeoForge's `MobDespawnEvent`: the mob `mob` (of type `kind`, at `pos`) is about to run `Mob.checkDespawn`, which fires once per tick for every mob that is ticked or only checked for despawning, persistent ones and peaceful-mode ones included. The hook is told while the game has lent its mob list to the tick, so `mob` resolves through the tick's own read view (arismoko/horizon#795): the ticking mob itself, and the other present mobs in its tick snapshot, are readable through the host. The ticking mob is read directly; an already-ticked peer exposes its post-turn state and a not-yet-ticked peer its pre-turn state. A mob spawned during the pass does not resolve in this scoped view until the next pass. Removed mobs do not resolve; a dead-but-present mob is not a removed mob. This is the scoped read-host first step for arismoko/horizon#795, not an in-place ownership redesign. `kind` and `pos` stay as plain data for listeners that only need them. Set `result`: `Allow` discards the mob now, `Deny` keeps it this tick, and `Default` (the starting value) leaves vanilla's rules to decide. Anything but `Default` skips vanilla's checks, including the `nextInt(800)` draw of the idle-despawn roll, so the hook fires before that draw: a mob a mod denies does not consume it. A listener is a pure function of its inputs, because the hook fires on replayed ticks. The wither and the ender dragon override `checkDespawn` without `super`, so the event is not fired for them. Server-side. Tick-time effect: one `listened` branch per mob per tick with no listeners.
+hook:mob_died  (NeoForge: LivingDeathEvent)
+    A mob or server player died: `living_death` let the death through, so
+hook:mob_effect_added_detail  (NeoForge: MobEffectEvent.Added, Paper: EntityPotionEffectEvent)
+    A mob or player was given the effect `effect` (a qualified name, vanilla's and a content
+hook:mob_effect_applicable  (NeoForge: MobEffectEvent.Applicable)
+    NeoForge's `MobEffectEvent.Applicable`, vanilla's `LivingEntity.canBeAffected`: asked wherever the game checks whether the resolved `EffectKey` `effect` (`minecraft:poison`) can land on the living entity `entity` (a [`LivingRef`], the player's own included), before `addEffect` accepts it. Unlike the effect hooks above this fires for every effect, vanilla's included, and only when an add is in flight. The first mod to answer decides: `Allow` or `Deny` overrides the vanilla tag check; an unanswered hook falls back to it. Server-side.
+hook:mob_effect_expired  (NeoForge: MobEffectEvent.Expired, Paper: EntityPotionEffectEvent)
+    NeoForge's `MobEffectEvent.Expired`, vanilla `LivingEntity.tickEffects`: the resolved `EffectKey` `effect` (`minecraft:speed`, amplifier `amplifier`) on the living entity `entity` (a [`LivingRef`], the player's own included) counted down to nothing and is about to leave. Cancel and the effect stays, kept at no ticks and asked again next tick; unanswered, the expiry runs. Fires only on the tick an effect actually expires, never per tick. Server-side.
+hook:mob_spawn_placement_check  (NeoForge: MobSpawnEvent.SpawnPlacementCheck)
+    NeoForge's `MobSpawnEvent.SpawnPlacementCheck`: may the entity type `kind` spawn at `pos` in `level` for `reason`? It is asked after vanilla's own spawn predicate (`SpawnPlacements.checkSpawnRules`: light, the ground it needs, the biome, slime chunks, the peaceful rule) has run: `default_result` is what it answered, and `result` starts as `Default`, which keeps that answer. Set `Succeed` or `Fail` to force the check. It runs wherever the game calls `checkSpawnRules` with the game's level: natural spawning, a village siege's zombies, a patrol, a zombie's reinforcements, a spawner and a trial spawner. `level` is the level the mob would spawn in (`dimension` names it too), so a listener can read the blocks around `pos` through the host. `spawner` is the block that asked: `Spawner::Block` for a spawner block, `Spawner::Trial` for a trial spawner, and `None` for natural spawning, sieges, patrols, reinforcements and a spawner minecart. A spawner whose spawn data carries custom spawn rules never reaches it. The predicate always runs first, as `default_result` is its answer, so its random draws are vanilla's whatever a mod answers; a listener should be a pure function of its inputs, because the checks run again when a tick is replayed. The host is the read-only one: a listener reads the world and writes nothing. Not told of `/summon` or a spawn egg, which do not check placements. Server-side. Beyond NeoForge: one `SpawnCheck` answers this event and `mob_spawn_position_check`, which NeoForge gives two nested enums with the same three constants.
+hook:mob_spawned  (NeoForge: EntityJoinLevelEvent, FinalizeSpawnEvent)
+    A new mob of `kind` joined `dimension` at `pos`: `natural` when the
+hook:mob_split  (NeoForge: MobSplitEvent, Paper: SlimeSplitEvent)
+    A slime, magma cube or sulfur cube is dying and about to split into
+hook:mod_slot_changed  (NeoForge: none (Curios' SlotChangeEvent))
+    A mod's own equipment slot has changed: the committed notice, after
+hook:mod_slot_will_change  (NeoForge: none (Curios' SlotChangeEvent.Pre))
+    A mod's own equipment slot is about to change: the cancellable moment,
+hook:model_baking_completed  (NeoForge: ModelEvent.BakingCompleted)
+    Every model of a resource load is baked and published (`ModelEvent.BakingCompleted`): the
+hook:movement_input  (NeoForge: MovementInputUpdateEvent)
+    Local player movement input, after reading it and before applying it.
+hook:neighbor_changed  (NeoForge: none (vanilla Block.neighborChanged; NeoForge adds no event or extension for it); BlockEvent.NeighborNotifyEvent is the neighbour broadcast, a different point)
+    An authoritative server is about to deliver `neighborChanged`.
+hook:neighbor_notify  (NeoForge: BlockEvent.NeighborNotifyEvent)
+    The block at `pos` (`state`) is about to tell its neighbours it
+hook:on_block_exploded  (NeoForge: IBlockExtension.onBlockExploded)
+    An explosion destroys this block, before removal and while its live block
+hook:on_block_state_change  (NeoForge: IBlockExtension.onBlockStateChange)
+    A write through `Level.setBlock` held and the block at `pos` changed from `old` to
+hook:on_destroyed_by_player  (NeoForge: IBlockExtension.onDestroyedByPlayer)
+    A player removes the block `state` at `pos` (`IBlockExtension.onDestroyedByPlayer`, where
+hook:on_dropped_by_player  (NeoForge: IItemExtension.onDroppedByPlayer)
+    `IItemExtension.onDroppedByPlayer`: `player` (the acting player's
+hook:on_entity_item_update  (NeoForge: IItemExtension.onEntityItemUpdate)
+    `IItemExtension.onEntityItemUpdate`: each tick of a dropped item
+hook:on_tree_grow  (NeoForge: IBlockExtension.onTreeGrow)
+    A trunk placer is about to place the block under its trunk at `pos`, where the soil
+hook:on_use_tick  (NeoForge: LivingEntityUseItemEvent.Tick)
+    `Item.onUseTick` of `stack`, used by `entity` with `remaining` ticks
+hook:permission_handler_query  (NeoForge: none (no NeoForge counterpart; permission nodes are a Horizon service))
+    The selected permission handler of this server is asked to answer one node query. Only the
+hook:permissions_changed  (NeoForge: PermissionsChangedEvent)
+    NeoForge's `PermissionsChangedEvent`: the operator list is about to give player
+hook:play_level_sound_at_entity  (NeoForge: PlayLevelSoundEvent.AtEntity)
+    A sound bound to `entity` is about to play (NeoForge's
+hook:player_changed_dimension  (NeoForge: PlayerEvent.PlayerChangedDimensionEvent)
+    `player` (`name`) changed dimension (NeoForge's
+hook:player_clone  (NeoForge: PlayerEvent.Clone (not cancellable))
+    A player's data was copied to their new player (NeoForge's
+hook:player_destroyed_block  (NeoForge: none (NeoForge has no event for Block.destroy; BreakEvent fires before the removal))
+    A player's break removed the block `state` from `pos`: the
+hook:player_login_start  (NeoForge: none (NeoForge has no login start event), Paper: none (Paper's AsyncPlayerPreLoginEvent comes after authentication))
+    A client sent Login Start: the first moment the server knows the name
+hook:player_move  (NeoForge: none (NeoForge has no player move event; PlayerTickEvent covers the tick), Paper: PlayerMoveEvent)
+    A player's movement report is about to be applied: they would move from
+hook:player_move_check  (NeoForge: none (vanilla ServerGamePacketListenerImpl move checks; NeoForge adds no event), Paper: PlayerFailMoveEvent)
+    A server player's move is about to be refused by one of the server's movement checks,
+hook:player_pong  (NeoForge: none (NeoForge has no such event; a Bukkit plugin reads the pong packet through a packet library))
+    A guest's client answered a ping (`ServerboundPongPacket`, vanilla's
+hook:player_recipe_book_click  (NeoForge: none (NeoForge has no such event))
+    A server player's recipe book requested a known recipe be placed in
+hook:player_set_spawn  (NeoForge: PlayerSetSpawnEvent)
+    NeoForge's `PlayerSetSpawnEvent`: a server player's respawn point is about to be
+hook:player_shield_disable  (NeoForge: none (NeoForge has no such event))
+    A server player's shield was disabled by a blocked melee hit. The shield cooldown is set
+hook:player_spawn_phantoms  (NeoForge: PlayerSpawnPhantomsEvent)
+    `PlayerSpawnPhantomsEvent`: the phantom spawner is about to decide whether to try a
+hook:player_sprint  (NeoForge: none (NeoForge has no sprint event))
+    A server player's sprint started or stopped: their client sent
+hook:player_stat_award  (NeoForge: StatAwardEvent)
+    A statistic is about to be awarded to a server player, before its count and scoreboard criteria
+hook:prepare_block_craft  (NeoForge: none (NeoForge has no such event))
+    The block at `pos` is about to make `result`, where vanilla computes
+hook:projectile_impact  (NeoForge: ProjectileImpactEvent)
+    A projectile hit something (NeoForge's `ProjectileImpactEvent`, posted
+hook:recipe_property_sets  (NeoForge: RegisterRecipePropertiesEvent)
+    Items a mod's own recipe type takes in a station slot, added to the
+hook:recipe_sources  (NeoForge: none (Horizon mod crafting menus lend ingredient containers))
+    Additional ingredient containers for server player `player` placing or checking a
+hook:register_commands  (NeoForge: RegisterCommandsEvent)
+    The commands native mods add to the server's command tree: push
+hook:register_configs  (NeoForge: ModContainer.registerConfig)
+    The config files native mods keep (NeoForge's `registerConfig`):
+hook:register_enchantment_damage_effects  (NeoForge: RegisterEvent)
+    Register namespaced enchantment damage value effects once before content loads.
+hook:register_fluid_models  (NeoForge: RegisterFluidModelsEvent)
+    The models of your world fluids (NeoForge's `RegisterFluidModelsEvent`): push a
+hook:register_runtime_sprites  (NeoForge: none (runtime registration before client atlas construction))
+    Collect static, mod-generated PNGs for the block and GUI atlases. Called at
+hook:register_select_item_model_property  (NeoForge: RegisterSelectItemModelPropertyEvent)
+    The categorical item model properties a mod adds (NeoForge's
+hook:register_texture_atlases  (NeoForge: RegisterTextureAtlasesEvent)
+    Declare atlases beside the game's (`RegisterTextureAtlasesEvent`), each with the atlas
+hook:register_villager_professions  (NeoForge: RegisterEvent)
+    Declare villager professions once per mod load, before world admission.
+hook:render_frame
+    Before preparing an in-world frame, after `render_frame_pre`. Return `Flow::Cancel`
+hook:render_living_pre  (NeoForge: RenderLivingEvent.Pre)
+    Before a living entity is drawn (NeoForge's `RenderLivingEvent.Pre`): once a frame for each
+hook:render_player_pre  (NeoForge: RenderPlayerEvent.Pre)
+    Before a player is drawn (NeoForge's `RenderPlayerEvent.Pre`): once a frame for each other
+hook:render_stars  (NeoForge: none (vanilla SkyRenderer.renderStars))
+    Before the renderer submits a nonempty stock or `core/stars` draw for the main world view.
+hook:replace_vanilla_commands  (NeoForge: none (a NeoForge mod removes the root from the dispatcher in RegisterCommandsEvent and registers its own), Paper: none (a plugin's command of the same name wins on Paper))
+    The vanilla root commands a dedicated server's mod takes over: push the root names
+hook:replay_advanced  (NeoForge: none (Horizon's replays; NeoForge has no replay playback))
+    A once-a-frame sample of the replay's clock, on a frame it moved: `position_ms` is where
+hook:replay_closed  (NeoForge: none (Horizon's replays; NeoForge has no replay playback))
+    The replay of `recording` closed, whatever closed it: a mod's `replay_close`, Escape,
+hook:replay_open_failed  (NeoForge: none (Horizon's replays; NeoForge has no replay playback))
+    A `replay_open` the game accepted opened nothing: `request` is the id the call
+hook:replay_opened  (NeoForge: none (Horizon's replays; NeoForge has no replay playback))
+    A replay is open and its first frame is set up: `recording` is its id (as
+hook:screen_char_typed_pre  (NeoForge: ScreenEvent.CharacterTyped.Pre)
+    A character was typed at the open screen
+hook:screen_key_pressed_pre  (NeoForge: ScreenEvent.KeyPressed.Pre)
+    A key went down over the open screen (`ScreenEvent.KeyPressed.Pre`,
+hook:screen_mouse_dragged_pre  (NeoForge: ScreenEvent.MouseDragged.Pre)
+    Before a held-button movement reaches screen drag handlers. Synthetic
+hook:screen_render_post  (NeoForge: ScreenEvent.Render.Post)
+    The open screen has drawn itself and its tooltips (`Screen.extractRenderStateWithTooltipAndSubtitles`,
+hook:screen_room  (NeoForge: none (a NeoForge mod reads AbstractContainerScreen.leftPos and cannot move it))
+    Room for a mod's own panel right of the open container screen's window, in GUI pixels:
+hook:screen_transparent_background  (NeoForge: ScreenEvent.Render.Pre (transparent background))
+    `Screen.extractTransparentBackground`: draws the translucent dark background
+hook:server_about_to_start  (NeoForge: ServerAboutToStartEvent)
+    The server is about to open its worlds: nothing of the world is
+hook:server_list_ping  (NeoForge: none (NeoForge has no such event; Bukkit's ServerListPingEvent), Paper: PaperServerListPingEvent)
+    Paper's `PaperServerListPingEvent`: a client asked a server for its
+hook:server_stopped  (NeoForge: ServerStoppedEvent)
+    Fired once at the end of server teardown, after `server_stopping` and
+hook:server_tick_rate_changed  (NeoForge: none (vanilla MinecraftServer.onTickRateChanged; NeoForge adds no event or extension for it))
+    `/tick rate` set the server's rate, or a `/tick sprint` ended
+hook:should_display_fluid_overlay  (NeoForge: IBlockExtension.shouldDisplayFluidOverlay)
+    Whether a fluid's side beside a block state uses the fluid's overlay sprite (water's `water_overlay`)
+hook:should_hide_adjacent_fluid_face  (NeoForge: IBlockExtension.shouldHideAdjacentFluidFace)
+    Whether a block state hides the face a fluid beside it draws toward it
+hook:sleep_finished_time  (NeoForge: SleepFinishedTimeEvent)
+    Enough players have slept through the night in level `dimension`
+hook:sound_type  (NeoForge: IBlockExtension.getSoundType)
+    The sound type of a block state this part is attached to (`IBlockExtension.getSoundType`) is being read, to play one of its sounds. `pos` is the block and `state` its state; `entity` is nullable, as NeoForge's: the id and type (`minecraft:player`, `minecraft:creeper`) of the entity stepping on it, landing on it, placing it or digging it (a sniffer), and `None` for a break and for a placement by no entity (a dispenser); `cause` says which sound is about to play (`BlockSoundCause::Step`, `Fall`, `Place`, `Break` or `Dig`). It is asked only where NeoForge asks it, not for the hit sound while a block is mined (that has its own client hook upstream) nor for sculk growth. A part may change `sound` (`event.sound`), which starts as the state's own sound type: its event names, volume and pitch. The game then applies vanilla's factors for `cause` to the volume and pitch and plays that one sound. An answer whose volume or pitch is not finite and at least 0, or one of whose events is not a `namespace:path` id, is dropped whole and the state's own sound type is used. An event the resources lack plays nothing, as in vanilla; a mod's own event (from its content mod's `assets/<id>/sounds.json`) is sent to players by name. It runs for each sound, on the side that plays it, so register the mod on both and keep the listener a pure function of its inputs: the placer's client and the server ask for the same placement and must agree. It is given the loop `context` of the side that asks, and takes no `Host`. It cannot play no sound, several sounds, or a sound somewhere else (`playStepSound` and `playFallSound` can). Diverges from upstream: new hook.
+hook:state_at_viewpoint  (NeoForge: IBlockExtension.getStateAtViewpoint, IBlockStateExtension.getStateAtViewpoint)
+    The block state the camera at `viewpoint` sees of the block `state` at `pos`
+hook:tab_list_latency_width
+    Before the visible player list is laid out, request the width it allots
+hook:toast_add  (NeoForge: ToastAddEvent)
+    A client toast is about to enter its queue (`ToastAddEvent`). Return
+hook:tool_modified_state  (NeoForge: IBlockExtension.getToolModifiedState)
+    The state the block `state` becomes under a tool action (`IBlockExtension.getToolModifiedState`:
+hook:tooltip_component_draw  (NeoForge: RegisterClientTooltipComponentFactoriesEvent)
+    Render the measured component at origin, inside the tooltip background.
+hook:use_duration  (NeoForge: none (vanilla Item.getUseDuration; NeoForge adds no event or extension for it); LivingEntityUseItemEvent.Start can set a use's duration)
+    `Item.getUseDuration` of `stack`, in ticks: `duration` arrives with
+hook:use_item_on_block  (NeoForge: UseItemOnBlockEvent)
+    `UseItemOnBlockEvent`: after a phase was chosen, before its Part or
+hook:use_on  (NeoForge: UseItemOnBlockEvent)
+    A player uses `stack` (right click) with `self.hand` on the block at
+hook:vanilla_game_event  (NeoForge: VanillaGameEvent)
+    A vanilla game event is about to reach its listeners (NeoForge's
+hook:viewed_level_sound  (NeoForge: none (NeoForge has no viewed levels))
+    A sound of a level the server opened for viewing (arismoko/horizon#3716) reached this client, and the
+hook:visuals  (NeoForge: none (Horizon-only; NeoForge has no counterpart))
+    The world frame's local, world-space rim and colored-light sources.
+hook:wind_burst  (NeoForge: none (vanilla wind-charge block interaction; NeoForge adds no event))
+    Before a wind burst interacts with blocks, `wind_burst(dimension, center, blocks)` receives the shuffled candidate positions. Remove positions to spare those blocks; entity knockback and the shuffle's random draws are unchanged. Not called when mob_griefing prevents a breeze from interacting with blocks. Bundles need "hooks": @API:wind_burst@.
+hook:world_drawn  (NeoForge: RenderLevelStageEvent.AfterLevel)
+    The world is drawn (see [`WorldDrawn`]). Not called on the title screen's panorama.
+macro:horizon_mod
+    Mark a trait mod and derive its hook subscriptions.
+method:AttachmentQueriesMut::query_mut
+    Capture a SNAPSHOT, not mutable references into the live store.
+method:AttributesRegistrar::widen_attribute_bounds
+    Widen the `[min, max]` bounds of an attribute that already exists,
+method:Behavior::stop
+    `Behavior.stop`: the behavior stopped — its end, `can_still_use`
+method:BiomeModifiersRegistrar::declare_biome_modifier
+    Declare a biome modifier `path` (`no_zombies` or `mymod:no_zombies`) in code: the same
+method:BiomeSource::noise_biome
+    `BiomeResolver.getNoiseBiome`: the biome at quart cell `quart` (a block
+method:BlockAndTintGetter::shade
+    `cardinalLighting().byFace(face)`: how much a face toward `face` is shaded, 0 to 1 (the
+method:BlockEntitiesRegistrar::declare_block_entity_type
+    Declare block entity type `path` in a namespace owned by this mod's manifest, held by `blocks`
+method:BlockEntityDrawContext::keep
+    Keeps what this call drew, with neither `block_entity_submit` nor
+method:BlockEntityDrawContext::model_frame
+    In an entity layer (`EntityRenderLayer::submit`), moves what is drawn next into vanilla's
+method:BlockEntityDrawContext::terrain_model
+    Draws the resolved standalone model under `draw`'s pose, as [`Self::model`] places it,
+method:BlockEntityPart::block_entity_client_tick
+    A client tick of this client's copy of the mod block entity at `pos`
+method:BlockEntityPart::block_entity_client_ticks
+    Whether block `block`'s block entity ticks on the client
+method:BlockEntityPart::block_entity_data_received
+    The synchronized `tag` has been merged into this client's block entity.
+method:BlockEntityPart::block_entity_on_load
+    The mod block entity `entity` has been added to its level, with saved
+method:BlockEntityPart::block_entity_render_bounding_box
+    Where the mod block entity at `pos` draws, for culling
+method:BlockEntityPart::block_entity_scene_tick
+    Tick a screen scene's copy, never a level's block entity. Implement this on a Part
+method:BlockEntityPart::block_entity_tick
+    A server tick of the block entity at `pos`, in vanilla's order among
+method:BlockEntityPart::block_entity_view_distance
+    How far from the camera the mod block entity of block `block` draws, in blocks
+method:BlockEntityPart::can_place_item
+    Whether `stack` may be placed into `slot` of the mod container block entity `entity`
+method:BlockEntityPart::menu_button
+    A player pressed a mod container's button (`clickMenuButton`), on
+method:BlockEntityPart::menu_quick_move
+    A player shift-clicked slot `slot` of the menu of the mod block
+method:BlockPart::adjacent_block_path_type
+    The optional contribution of the neighbour `event.state` at `event.pos`
+method:BlockPart::analog_output
+    `BlockState.getAnalogOutputSignal`: the signal a comparator reads from
+method:BlockPart::block_path_type
+    The optional classification of `event.state` at `event.pos`
+method:BlockPart::block_render_visibility
+    Hides a block state from the mesher: set `event.hidden` and the state draws nothing, as if its blocks were air. Its neighbours' faces toward it show, it no longer hides what is behind it, and its fluid layer and block entity are not drawn; light, collision and the server are untouched. The answer depends on the state alone and is resolved at mesh time, never per frame: the game asks once for every state when the client joins a world, and again for every state each time a mod calls `ClientHost::refresh_render_visibility` (a toggle, an ore scanner). Attach the part to vanilla blocks with `block_part_tag`. With no mod answering, the mesher pays nothing.
+method:BlockPart::block_signal
+    The redstone signal the block `state` at `pos` gives on its `face`, the
+method:BlockPart::bounce_on
+    An entity bounced off a block state this part is attached to (`Block.bounceOn`), after falling `event.fall_distance` blocks. It fires only when the entity bounced, just before vanilla sets its movement. `event.movement` is the movement the bounce leaves it (`x`, `y`, `z`): change it to change what the entity keeps. It runs inside the entity's move, on the level random host: it reads blocks and draws the level's random in vanilla's order, but writes nothing. Players and mobs bounce here; dropped items and the other entities do not.
+method:BlockPart::bounce_restitution
+    An entity landed on a block state this part is attached to and asks its restitution
+method:BlockPart::can_be_connected_to
+    On an authoritative server, whether the block `state` at `pos` lets the fence, wall, or
+method:BlockPart::can_entity_destroy
+    On an authoritative server, whether `entity` may destroy the block `state` at `pos`
+method:BlockPart::can_survive
+    On an authoritative server, `BlockState.canSurvive` for `state` at
+method:BlockPart::can_survive_v2
+    `can_survive` again, for the world generation of the server: while a feature places
+method:BlockPart::connects_to
+    Whether a fence, wall, or iron bars or pane of yours connects a side:
+method:BlockPart::contents_changed
+    A server-only, non-cancellable backing-block notice at Container.setChanged / BlockEntity.setChanged, after the write and before dirty/comparator updates. Game-held vanilla container transactions coalesce implicit notices at root commit. Explicit mod-issued set_changed notifies immediately, even for equal contents and inside a transaction; the notice survives abort. Raw mod-owned storage writes and restores synthesize no notice. Nested writes to the backing block whose notice is active still apply but do not re-enter its notice; another block notifies normally. Double containers notify each backing component, not the other half merely refreshed for comparators. Vehicle/menu placeholder coordinates are excluded. Replaces the Create port positional contents_changed mixin for depot, package and schematic storage; there is no matching NeoForge bus event.
+method:BlockPart::dispense_method
+    `DispenserBlock.getDispenseMethod`, before the item's `dispense_item`:
+method:BlockPart::enchant_power_bonus
+    The enchanting power the block `state` at `pos` gives the enchanting table at
+method:BlockPart::entity_inside
+    An entity's block sweep crossed a block state this part is attached to (`Block.entityInside`), and the part is told mid-sweep, where vanilla runs the block's own `entityInside`. `event.precise` is `Entity.checkInsideBlocks`' flag: the entity moved nearly a block, or its box at the target touches the block. It runs inside the entity's move, on the level random host: it reads blocks and, on the server, draws the level's random in vanilla's order, interleaved with the vanilla blocks the same walk visits; only writes are restricted to the event. `event.apply` queues one of the five `InsideBlockEffectType`s, `event.run_before`/`event.run_after` queue a typed entity write around one, and `event.request` asks for a level write that lands at the touched block once the entity's batch has ticked, if the block is still the state it touched — the same contract as a landing write, whose complete batch is checked before queuing and an invalid state refuses all writes and sibling outputs. The queued entity writes apply to the swept entity inside its own tick, in `StepBasedCollector` order, and stop when it dies; on the server, a `Hurt` whose source the entity table answers `Taken` for (its list is lifted that moment) is refused with a typed error, not a retry and not a panic. Fires for players, mobs, items and projectiles alike, each on the shared walk inside its own tick or batch.
+method:BlockPart::explosion_resistance_is_pure
+    Whether this part's `explosion_resistance` answer depends only on the state and the explosion, not on the position or the level around it: then a batched read (`LevelRef::explosion_resistances`) asks it once a state per call instead of once a cell. False unless the part says so; the answer stays a pure function of its inputs either way.
+method:BlockPart::is_ladder
+    Whether a living entity climbs the block state this part is attached to (`IBlockExtension.isLadder`, which `LivingEntity.onClimbable` asks of the block the entity stands in). `entity` is the climber's id and `pos` the block it stands in; `state` is that block's state. `ladder` starts with vanilla's answer, whether the block is in `#minecraft:climbable`, and a part may set either value: `true` makes the block climbable as a ladder is, `false` refuses it though the tag lists it. A gliding entity (`isFallFlying`) in a `#minecraft:can_glide_through` block, a spectator and a player who is flying are never asked, as vanilla never climbs for them, and an open trapdoor over a ladder climbs as before. Read for the player, the mobs, and the climbing a mod reads through `LivingRef::is_climbing`. It fires on both sides and on the client's replayed ticks, so register the mod on both and keep the listener a pure function of its inputs. It is given the loop `context` of the side that ticks the entity, and takes no `Host`. With no part attached to the state, the owning game checks the hook subscription and prepared API block key before any event conversion, so the cost is one table lookup. Armor stands never ask it. Diverges from upstream: new hook.
+method:BlockPart::light_emission
+    The light the block `state` emits at `pos` in `dimension`
+method:BlockPart::minecart_pass
+    A minecart passed over a rail block state this part is attached to (the moment `AbstractMinecart` calls `activateMinecart` on an activator rail, for every rail; Forge's `IBaseRailExtension.onMinecartPass`, which NeoForge 26.3 no longer has, so this hook has no counterpart). `event.entity` is the cart, `event.pos` the rail. With the old minecart physics it fires once per tick the cart is on a rail; with `minecart_improvements` once per track iteration, so a fast cart can pass several times in a tick. It fires after the cart's batch has ticked, not mid-move, so a write the part makes (a velocity change through the cart handle) lands on the stored cart, and a pass whose cart is gone or whose rail changed is dropped. Only a rail state a part listens for is recorded; with no such part nothing is kept. Diverges from upstream: new hook.
+method:BlockPart::neighbor_changed
+    An authoritative server is about to deliver `neighborChanged`.
+method:BlockPart::on_block_exploded
+    An explosion destroys this block, before removal and while its live block
+method:BlockPart::on_block_state_change
+    A write through `Level.setBlock` held and the block at `pos` changed from `old` to
+method:BlockPart::on_destroyed_by_player
+    A player removes the block `state` at `pos` (`IBlockExtension.onDestroyedByPlayer`, where
+method:BlockPart::on_tree_grow
+    A trunk placer is about to place the block under its trunk at `pos`, where the soil
+method:BlockPart::remove_block
+    Choose the state left by removing your block. Return a state in `answer`
+method:BlockPart::should_display_fluid_overlay
+    Whether a fluid's side beside a block state uses the fluid's overlay sprite (water's `water_overlay`)
+method:BlockPart::should_hide_adjacent_fluid_face
+    Whether a block state hides the face a fluid beside it draws toward it
+method:BlockPart::sound_type
+    The sound type of a block state this part is attached to (`IBlockExtension.getSoundType`) is being read, to play one of its sounds. `pos` is the block and `state` its state; `entity` is nullable, as NeoForge's: the id and type (`minecraft:player`, `minecraft:creeper`) of the entity stepping on it, landing on it, placing it or digging it (a sniffer), and `None` for a break and for a placement by no entity (a dispenser); `cause` says which sound is about to play (`BlockSoundCause::Step`, `Fall`, `Place`, `Break` or `Dig`). It is asked only where NeoForge asks it, not for the hit sound while a block is mined (that has its own client hook upstream) nor for sculk growth. A part may change `sound` (`event.sound`), which starts as the state's own sound type: its event names, volume and pitch. The game then applies vanilla's factors for `cause` to the volume and pitch and plays that one sound. An answer whose volume or pitch is not finite and at least 0, or one of whose events is not a `namespace:path` id, is dropped whole and the state's own sound type is used. An event the resources lack plays nothing, as in vanilla; a mod's own event (from its content mod's `assets/<id>/sounds.json`) is sent to players by name. It runs for each sound, on the side that plays it, so register the mod on both and keep the listener a pure function of its inputs: the placer's client and the server ask for the same placement and must agree. It is given the loop `context` of the side that asks, and takes no `Host`. It cannot play no sound, several sounds, or a sound somewhere else (`playStepSound` and `playFallSound` can). Diverges from upstream: new hook.
+method:BlockPart::state_at_viewpoint
+    The block state the camera at `viewpoint` sees of the block `state` at `pos`
+method:BlockPart::tool_modified_state
+    The state the block `state` becomes under a tool action (`IBlockExtension.getToolModifiedState`:
+method:BlockTintSource::color_as_terrain_particle
+    `colorAsTerrainParticle(state, level, pos)`: the colour of the bits the block breaks into
+method:BlocksRegistrar::block_key
+    Request a block by canonical registry id. All mods' declarations are checked at load.
+method:ChunkGenerator::vanilla_mobs_at
+    Whether the chunk this generator builds at `pos` gets vanilla's creature packs for a new
+method:CommandArgumentType::suggest
+    The completions for the text `prefix` being typed at this argument, for `sender`.
+method:Commands::refresh_commands
+    Side: server.
+method:Commands::run_command_with_output
+    Side: server.
+method:ConfigFiles::delete
+    Deletes the file at `file` inside the calling mod's owned root.
+method:ConfigFiles::write
+    Replaces the file's bytes, at most the root's file-size cap, making its
+method:CrashSectionsRegistrar::crash_section
+    `registerCrashCallable(label, supplier)`: a line of every crash report's system details,
+method:CriterionTest::test
+    Whether the mod's part of this criterion passes. A callback that cannot run refuses
+method:CustomStatsRegistrar::register_custom_stat
+    Declare `path` in the registering mod's namespace, or an explicit
+method:DefaultCapabilitiesRegistrar::register_item_container
+    Register the type-bound callback used by `item_container`.
+method:DensityFunction::fill
+    The values of `count[0] × count[1] × count[2]` positions: `origin + i * step` along x, y
+method:DimensionsRegistrar::add_chunk_generator
+    Register chunk generator `name` with `generator`; mods reach it through
+method:DimensionsRegistrar::add_preset_spawn_center
+    Native implementation of `register_preset_spawn_center`.
+method:DrawContext::blur_behind
+    `GuiGraphics.blurBeforeThisStratum` (`Screen.extractBlurredBackground`): what this frame's
+method:DrawContext::draw_scene
+    Draws `blocks`, a scene of block states at positions of its own (not
+method:DrawContext::draw_scene_with_sections
+    Draw one scene, with rigid poses on selected ranges of its blocks.
+method:DrawContext::entity
+    Draws living entity `entity` standing in `view.rect`, `view.size` GUI
+method:DrawContext::game_time_delta_ticks
+    The frame's gameplay-time advance in ticks (`DeltaTracker.getGameTimeDeltaTicks`),
+method:DrawContext::gui_draw_item_decorations_with
+    Draw only the normal bar, cooldown shade and count for a non-empty stack at `at`
+method:DrawContext::gui_paint
+    Paint GUI extraction calls through this window's atlas, including player faces.
+method:DrawContext::player_skin
+    Draws a player preview with the normal skin layers and the same lighting, look and
+method:DrawContext::pop_clip
+    `GuiGraphics.disableScissor`: closes the clip [`push_clip`](Self::push_clip) opened
+method:DrawContext::pop_translation
+    Restore the last saved translation. Returns false if this hook call has none saved.
+method:DrawContext::push_clip
+    `GuiGraphics.enableScissor`: what this hook call draws from now on, until the matching
+method:DrawContext::push_translation
+    Save the current GUI translation. Returns false without changing it when eight
+method:DrawContext::translation
+    The current GUI translation in pixels. Starts at `[0.0, 0.0]` in each hook call.
+method:EffectsRegistrar::effect_key
+    Request an effect by canonical registry id. All mods' declarations are checked at load.
+method:EntitiesRegistrar::attach_entity_part
+    Attach `part`, of kind `kind`, to the entity type `entity`
+method:EntityAttributesRegistrar::modify_entity_attributes
+    Add attributes to an existing entity type's default set (NeoForge's
+method:EntityPart::general_entity_tick
+    The authoritative tick of one general entity row of type `kind`
+method:EntityPart::on_sheared
+    Shears `entity` (NeoForge's `IShearable.onSheared`): called on the part whose
+method:EntityRenderLayer::submit
+    `RenderLayer.submit`: draw over `entity` with `draw`'s helpers (`quad`, `cube`, `block`,
+method:EntityRenderer::submit
+    `EntityRenderer.submit`: draw `entity` with `draw`'s helpers (`quad`, `cube`, `block`,
+method:GameRulesRegistrar::game_rule_bool
+    Declare a boolean game rule in a namespace owned by this mod's manifest. Category references are
+method:GameRulesRegistrar::game_rule_category
+    Declare a game rule category in a namespace owned by the calling mod's manifest. Invalid,
+method:GameRulesRegistrar::game_rule_int
+    Declare an integer game rule (vanilla's `IntegerValue`, such as `random_tick_speed`) in a
+method:Hooks::add_client_reload_listeners
+    Register client asset reload listeners before a reload stages its
+method:Hooks::add_server_reload_listeners
+    Register server data reload listeners after packs are selected. The
+method:Hooks::anvil_craft_post
+    A player took an anvil's result at `pos` and the levels, inputs and anvil wear are done (`AnvilCraftEvent.Post`); a broken anvil is already air. `craft` holds the inputs and the result as they were before. Not called when `anvil_craft_pre` cancelled.
+method:Hooks::arm_pose_transform
+    Apply a registered pose (`HumanoidModel.ArmPose`'s transformer).
+method:Hooks::armor_hurt
+    Armor is about to take durability damage from a hit (NeoForge's
+method:Hooks::armor_stand_manipulate
+    A player takes an item from an armor stand or puts one on it
+method:Hooks::biome_colors
+    Change the colours of `biome` (`minecraft:plains`) on this client: the
+method:Hooks::block_entity_type_add_blocks
+    Extend existing types' valid blocks (NeoForge `BlockEntityTypeAddBlocksEvent`).
+method:Hooks::block_step_on
+    `Block.stepOn` for a mod block, on its authoritative server level.
+method:Hooks::blocks
+    Blocks this mod adds, declared in code rather than one file each
+method:Hooks::break_block
+    A player breaks the block `state` at `pos`, once the game allowed it
+method:Hooks::build_creative_mode_tab_contents
+    The stacks a mod adds to the creative tab `tab` (`minecraft:ingredients`, or another mod's
+method:Hooks::camera_pose
+    The camera this frame is drawn from, `partial` ticks past the last tick, after vanilla
+method:Hooks::camera_roll
+    The roll of the camera this frame is drawn from, in degrees about its view direction,
+method:Hooks::camera_submersion
+    Camera submersion fog type (`Camera.getFluidInCamera`), checked before fog and camera
+method:Hooks::camera_type_cycle
+    `key.togglePerspective` (F5) is cycling the window's camera type (`Minecraft.handleKeybinds`
+method:Hooks::chat_history_capacity
+    Extend the three local chat histories: retained messages, wrapped display lines, and
+method:Hooks::chat_recipient
+    A public chat line from `sender` (`sender_name`) is about to reach the placed player
+method:Hooks::client_information_updated
+    NeoForge's `ClientInformationUpdatedEvent`: a server player's client sent new
+method:Hooks::client_setup
+    NeoForge's `FMLClientSetupEvent`: the client has started. It fires once per game
+method:Hooks::client_stopping
+    The client is closing: it fires once per game process, on the render thread,
+method:Hooks::compute_fov
+    World field of view, after normal calculation and zoom and before projection/Nausea.
+method:Hooks::config_loading
+    A registered config was read (`ModConfigEvent.Loading`): `config`
+method:Hooks::connection_accepted
+    A server's listener accepted a connection and has read nothing from it
+method:Hooks::consume_effect
+    A consumable's effect of a mod's own kind: the item's `on_consume_effects`
+method:Hooks::container_click
+    Paper's `InventoryClickEvent` for a click in the player's own inventory menu (`window` 0)
+method:Hooks::container_opened
+    A player opens one of the game's own menus (`ServerPlayer.openMenu`; the
+method:Hooks::controller_look
+    Replaces gameplay right-stick shaping for this frame, before the stock radial dead zone,
+method:Hooks::controller_move
+    Replaces gameplay left-stick shaping for this on-foot local player tick, before the stock
+method:Hooks::creative_slot
+    A creative-mode player sets a slot of their inventory from the
+method:Hooks::custom_spawner_tick
+    `CustomSpawner.tick` for a spawner a mod added with `modify_custom_spawners`: the level
+method:Hooks::data_map_types
+    The server is assembling its data tables, as for
+method:Hooks::data_pack_files
+    The server is assembling its data tables from the world's data packs
+method:Hooks::difficulty_changed
+    The server's difficulty changed, from `from` to `to` (`peaceful`,
+method:Hooks::dispenser_acts
+    A dispenser at `pos` in `dimension`, facing `facing`, is about to act on
+method:Hooks::effect_particle_modification
+    NeoForge's `EffectParticleModificationEvent`, vanilla's `LivingEntity.updateSynchronizedMobEffectParticles`: asked for each active effect `effect` of the living entity `entity` (a [`LivingRef`], a mob or a player), the ones vanilla hides included, as the server is about to send their swirls in its synched data (`DATA_EFFECT_PARTICLES`, `DATA_EFFECT_AMBIENCE_ID`). `original_particle` is vanilla's for the effect: an `entity_effect` in its colour (alpha 38 of 255 when ambient), the omens' own particles. `particle` starts as it: replace it, or set it to `None` to go back to the original. `visible` starts as the effect's own: set it to show a hidden effect's swirl or hide a visible one. The visible effects' particles are sent in the order the effects are kept; particles that need a block state, and item, trail and vibration particles, can't be sent and are left out. A mod's own particle (`ParticleOptions::simple` with its registered `ParticleKey`) goes only to Horizon clients: the others get the list without it. Whether the swirls are ambient (drawn fainter and rarer) follows from the answers as vanilla's `areAllEffectsAmbient` does: a visible effect that is not ambient makes it false, an effect a mod made visible counts as visible and one it hid doesn't, and it is true when none is visible. Asked when the entity's effects change (one is added, removed, or changes its amplifier, visibility or ambience), as vanilla recomputes them only then, and only while a mod listens; the answers are sent until the next change. The window's own player draws its swirls from its own effects, not from these answers. Server-side.
+method:Hooks::enchant_effect
+    A `minecraft:post_attack` effect of a mod's own kind, on a mob a
+method:Hooks::enchanted_block_loot
+    NeoForge's `EnchantedBlockLootEvent`: a block's loot table is reading the level of `enchantment` on `tool` to decide what `state` at `pos` drops, in `ApplyBonusCount.run` or `BonusLevelTableCondition.test`. `level` starts as the tool's level, after `get_enchantment_level`; what is left in it is what that one count or condition uses, and the tool keeps its own. A `u32` can't be negative, the case `setEnchantmentLevel` refuses; one above 1024 counts as 1024, as vanilla's levels stop at 255 and a level sizes a formula's loop. `tool` is none for an empty hand or a break with no tool, and the read is still asked, at level 0. `entity` is `LootContextParams.THIS_ENTITY`: the player mining, the mob breaking the block, the blast's direct source (primed TNT, TNT cart, exploding mob, fireball, wither skull, end crystal), the enderman whose carried block drops, the source of `/loot ... mine`, the projectile that broke a chorus flower or a decorated pot, the villager harvesting, the ravager walking through a crop, or none for a break with no entity (a neighbour update, a piston, water, a trident through a speleothem). A boat through a lily pad also gives none, though vanilla names it. Asked once per read, so a table may ask several times per break, or not at all, and the table's draws stay in vanilla's order. It runs inside the roll, so it gets the read-only level host: no writes, no draws, and `entity` is a handle a listener can keep and compare but not read until it has a `Host`. Authoritative servers only. Use `get_enchantment_level` when the block doesn't matter. Tick-time effect: one `listened` test per roll when no mod listens.
+method:Hooks::ender_pearl_teleport
+    A server player's or mob's ender pearl is about to teleport its `owner`
+method:Hooks::entity_enter_love_mode
+    A mob entered love mode after player interaction. `player` is the
+method:Hooks::entity_entering_section
+    `entity` moved from the 16x16x16 section `old_section` into `new_section` (NeoForge's
+method:Hooks::entity_interact
+    A player right-clicks, in the level `dimension` (a `&str`), the entity `entity` (`Entity.getId`) of type
+method:Hooks::entity_invulnerability_check
+    Decide whether an entity is invulnerable to this specific damage source
+method:Hooks::entity_join_level
+    An entity joins the server level `dimension` (NeoForge's
+method:Hooks::entity_leave_level
+    An entity leaves the server level `dimension` (NeoForge's
+method:Hooks::entity_mob_griefing
+    May `entity` change the world? (NeoForge's `EntityMobGriefingEvent`,
+method:Hooks::entity_move
+    One physical `Entity.move` invocation (arismoko/horizon#2414, design arismoko/horizon#2308, the
+method:Hooks::entity_place
+    `BlockEvent.EntityPlaceEvent` (and `EntityMultiPlaceEvent`, which extends it): `placer` set the block `state` at `pos` against `placed_against`, before it is written. `placer` is the player for `BlockItem.place` (before the stack shrinks), or the mob for an enderman putting its carried block down and a snow golem's trail; `None` is reserved for a placement with no entity. `placement` is `Single`, or `Multi` with every block the placement writes (a bed's foot and head, a door's halves, a tall plant), where `state` and `pos` stay the primary block (the foot, the lower half). For players, `placed_against` is the state adjacent to the primary placement position opposite the clicked face, including when the clicked block is replaceable. For mobs it is the state below the placement. Cancel stops the whole placement: no block is written, the stack is kept and an enderman keeps carrying its block. Server-side. Diverges from upstream: replaces the listen-only `place_block`; a mod that stopped placements by claiming `native_use_on` cancels here.
+method:Hooks::entity_size
+    An entity's size was recalculated (NeoForge's `EntityEvent.Size`, vanilla's
+method:Hooks::entity_tick_pre
+    An entity of type `kind` (`minecraft:zombie`, `minecraft:item`) with ID `entity` is
+method:Hooks::entity_toggle_glide
+    A guest's fall flying state changed on the server. The change has
+method:Hooks::entity_travel_to_dimension
+    `entity` is about to travel to the level `dimension` (NeoForge's
+method:Hooks::explosion_start
+    A server explosion is about to happen (`ExplosionEvent.Start`, in
+method:Hooks::extend_poi_types
+    Add block states to an existing POI type (NeoForge `ExtendPoiTypesEvent`): a mod's
+method:Hooks::farmland_trample
+    Called on the server before a landing converts farmland to its base block. It is given the loop `context` of the side that ticks the entity (its registries, settings and mod list); it fires inside the tick's own landing, before the block is written, so it takes no `Host`.
+method:Hooks::finalize_spawn
+    NeoForge's `FinalizeSpawnEvent`: the new mob of type `kind` is at `pos` and `Mob.finalizeSpawn` (equipment, attributes, variants, the class's own setup) is about to run for `reason`. `spawner` is the spawner block for a spawner or trial spawner spawn, none otherwise (a minecart spawner too). `difficulty` is the local difficulty finalization reads: change it to change what the mob gets. There are two cancels. Return `Flow::Cancel` to skip finalization: no finalizeSpawn runs, and the mob still spawns uninitialised (no equipment, attributes or class setup). Set `spawn_cancelled` to stop the spawn: no mob is added and finalization does not run. It draws nothing itself; skipped finalization skips its draws, and with no listener or an untouched event the draws are vanilla's. Fired only where vanilla 26.3 calls `finalizeSpawn` on a mob the game makes, with vanilla's `reason` at that call: natural spawning, chunk generation's animals, spawners, trial spawners, patrols, raids and sieges, zombie reinforcements, a cat spawner's cat, phantoms, jockeys, `/summon` and `/raid`, spawn eggs and dispensers, the nether portal's piglin (`Structure`), a skeleton trap's horse and riders, an evoker's vexes and wandering traders. A conversion fires with `Conversion`, and a cancel there leaves the converted mob as it is. Not fired where vanilla creates the mob without `finalizeSpawn`: breeding and a baby from a spawn egg, an infested block's or effect's silverfish, a thrown egg's chick, a thrown pearl's endermite, a hatching egg's turtle, sniffer or tadpole, a copper golem built from blocks, a slime from the oozing effect and a lightning trap's horse. Nor for entities loaded from disk or structure mobs placed by world generation. `mob` is the mob itself, not yet in a level: read it through the host (`mob.kind(host)`, `mob.equipment(host, slot)`, `mob.attribute_base(host, id)`) and change it through `edits` (`edits.set_equipment(mob, slot, item)`, `edits.set_attribute_base(mob, id, base)`, tags and the custom name); the handle and the editor reach only this mob, and after the hook returns the handle answers `Expired`. Listeners run before finalization: finalization's own rolls (equipment, attribute bonuses, variants) still run after them and overwrite what a listener put in the same slot or attribute; `Flow::Cancel` keeps every edit, since no finalization follows. A mob finalization itself makes (a chicken jockey's chicken, a zombie horse's rider) is lent with its own handle. `group` is the pack's spawn group data (`SpawnGroupData`, `SpawnGroup`): what the listener leaves there is what finalization reads for this mob. Every site this hook fires at hands it `None`: the game threads no group data through a live pack; chunk generation's animals share it only inside the generator, out of the hook's reach. The host is the read-only one, and `edits` changes nothing but this mob: listeners run on replayed ticks, so they must be pure functions of their inputs and edit only `mob` and `group`. Server-side.
+method:Hooks::fluid_tick
+    The fluid at `pos` is about to run its scheduled tick (`FlowingFluid.tick`). `fluid` is
+method:Hooks::gather_skipped_attribute_tooltips
+    `GatherSkippedAttributeTooltipsEvent`: the attribute modifiers a stack's tooltip leaves out
+method:Hooks::get_enchantment_level
+    `GetEnchantmentLevelEvent`: the enchantments gameplay sees on `stack`,
+method:Hooks::get_enchantment_level_for
+    `GetEnchantmentLevelForEvent`: the same enchantment-level read as
+method:Hooks::grindstone_place
+    A grindstone at `pos` made its result after its inputs changed, for
+method:Hooks::hanging_break
+    An item frame (`minecraft:item_frame`, `minecraft:glow_item_frame`) or
+method:Hooks::heart_blink
+    The local player's vanilla heart blink for this HUD frame. Set `blink` to change only
+method:Hooks::hurt_camera
+    Before `GameRenderer.bobHurt` draws a damage or death frame, once for both the world
+method:Hooks::ingredient
+    A recipe ingredient of a mod's own kind: the entry named a type in a
+method:Hooks::ingredient_test
+    A mod's own ingredient kind, matching a concrete stack at craft time:
+method:Hooks::item_consumption_teleport
+    A server player or fox that ate chorus fruit (or another item with the
+method:Hooks::item_durability_cancel
+    `stack` is about to take `amount` points of wear (`ItemStack.hurtAndBreak`), after
+method:Hooks::item_model_select_property
+    Client-side value of a categorical item model property a mod registered
+method:Hooks::item_picked_up_partial
+    `player` picked up part of a ground stack (`ItemEntity.playerTouch`,
+method:Hooks::item_picked_up_post
+    `player` picked up the whole stack of the ground item entity `item`
+method:Hooks::items
+    Items this mod adds, declared in code (NeoForge's
+method:Hooks::level_save
+    `dimension`'s level was saved (NeoForge's `LevelEvent.Save`, in
+method:Hooks::living_breathe
+    An entity's breathing this tick (`LivingBreatheEvent`, posted from
+method:Hooks::living_damage_post
+    NeoForge's `LivingDamageEvent.Post`: entity `entity` of type `kind` has been hurt by the
+method:Hooks::living_damage_pre
+    NeoForge's `LivingDamageEvent.Pre`: `LivingEntity.actuallyHurt` of entity `entity` of
+method:Hooks::living_destroy_block
+    A mob is about to destroy a block (NeoForge's `LivingDestroyBlockEvent`):
+method:Hooks::living_drops
+    Not `loot_drops`: that is the loot-modifier step, which edits
+method:Hooks::living_entity_use_item_stop
+    NeoForge's `LivingEntityUseItemEvent.Stop`: `entity` lets go of
+method:Hooks::living_experience_drop
+    A dying mob or player `entity` of `kind` is about to drop `original`
+method:Hooks::living_heal
+    A living entity is about to heal. Mods may change the amount or cancel.
+method:Hooks::living_incoming_damage
+    NeoForge's `LivingIncomingDamageEvent`: `LivingEntity.hurtServer`, past its guards (an
+method:Hooks::living_jump_power
+    A living entity's jump power (`LivingEntity.getJumpPower`: jump strength attribute, block jump factor and Jump Boost) is about to be used by `jumpFromGround`. `entity` is its id and `kind` its type; a mod may change `power`. The rabbit's own hop and the player, cube, panda and ordinary mob jumps all pass through it. Fires on both sides, on the client's replayed ticks too, with the loop `context` of the side that ticks the entity (its registries, settings and mod list): register the mod on both, and keep the listener a pure function of its inputs so prediction and the server agree. Beyond NeoForge: there is no counterpart. Diverges from upstream: new hook.
+method:Hooks::living_knockback
+    NeoForge's `LivingKnockBackEvent`: `LivingEntity.knockback` is about to push entity
+method:Hooks::living_shield_block
+    NeoForge's `LivingShieldBlockEvent`: entity `entity` of type `kind`
+method:Hooks::loading_overlay_style
+    Edit `style` before the branded loading overlay paints. `phase` distinguishes startup,
+method:Hooks::loot_drops
+    A block broke or a mob died, and `drops` are the items about to drop, in
+method:Hooks::loot_function
+    A loot function of a mod's own kind: the entry named a `type` in a
+method:Hooks::loot_table_load
+    A native mod's hook point (docs/modding/src/how-to/native-mods.md), declared in `hooks/*.rs` with the game's:
+method:Hooks::menu_clicked
+    A click in a menu a mod opened (`native_open_menu`), which moved
+method:Hooks::menu_links
+    Containers exposed by linked slots of server player `player`'s open mod menu
+method:Hooks::menu_slot_take
+    `Slot.onTake`: a click took `taken` out of slot `slot` of the menu `player` has open
+method:Hooks::mob_despawn
+    NeoForge's `MobDespawnEvent`: the mob `mob` (of type `kind`, at `pos`) is about to run `Mob.checkDespawn`, which fires once per tick for every mob that is ticked or only checked for despawning, persistent ones and peaceful-mode ones included. The hook is told while the game has lent its mob list to the tick, so `mob` resolves through the tick's own read view (arismoko/horizon#795): the ticking mob itself, and the other present mobs in its tick snapshot, are readable through the host. The ticking mob is read directly; an already-ticked peer exposes its post-turn state and a not-yet-ticked peer its pre-turn state. A mob spawned during the pass does not resolve in this scoped view until the next pass. Removed mobs do not resolve; a dead-but-present mob is not a removed mob. This is the scoped read-host first step for arismoko/horizon#795, not an in-place ownership redesign. `kind` and `pos` stay as plain data for listeners that only need them. Set `result`: `Allow` discards the mob now, `Deny` keeps it this tick, and `Default` (the starting value) leaves vanilla's rules to decide. Anything but `Default` skips vanilla's checks, including the `nextInt(800)` draw of the idle-despawn roll, so the hook fires before that draw: a mob a mod denies does not consume it. A listener is a pure function of its inputs, because the hook fires on replayed ticks. The wither and the ender dragon override `checkDespawn` without `super`, so the event is not fired for them. Server-side. Tick-time effect: one `listened` branch per mob per tick with no listeners.
+method:Hooks::mob_died
+    A mob or server player died: `living_death` let the death through, so
+method:Hooks::mob_effect_added_detail
+    A mob or player was given the effect `effect` (a qualified name, vanilla's and a content
+method:Hooks::mob_effect_applicable
+    NeoForge's `MobEffectEvent.Applicable`, vanilla's `LivingEntity.canBeAffected`: asked wherever the game checks whether the resolved `EffectKey` `effect` (`minecraft:poison`) can land on the living entity `entity` (a [`LivingRef`], the player's own included), before `addEffect` accepts it. Unlike the effect hooks above this fires for every effect, vanilla's included, and only when an add is in flight. The first mod to answer decides: `Allow` or `Deny` overrides the vanilla tag check; an unanswered hook falls back to it. Server-side.
+method:Hooks::mob_effect_expired
+    NeoForge's `MobEffectEvent.Expired`, vanilla `LivingEntity.tickEffects`: the resolved `EffectKey` `effect` (`minecraft:speed`, amplifier `amplifier`) on the living entity `entity` (a [`LivingRef`], the player's own included) counted down to nothing and is about to leave. Cancel and the effect stays, kept at no ticks and asked again next tick; unanswered, the expiry runs. Fires only on the tick an effect actually expires, never per tick. Server-side.
+method:Hooks::mob_spawn_placement_check
+    NeoForge's `MobSpawnEvent.SpawnPlacementCheck`: may the entity type `kind` spawn at `pos` in `level` for `reason`? It is asked after vanilla's own spawn predicate (`SpawnPlacements.checkSpawnRules`: light, the ground it needs, the biome, slime chunks, the peaceful rule) has run: `default_result` is what it answered, and `result` starts as `Default`, which keeps that answer. Set `Succeed` or `Fail` to force the check. It runs wherever the game calls `checkSpawnRules` with the game's level: natural spawning, a village siege's zombies, a patrol, a zombie's reinforcements, a spawner and a trial spawner. `level` is the level the mob would spawn in (`dimension` names it too), so a listener can read the blocks around `pos` through the host. `spawner` is the block that asked: `Spawner::Block` for a spawner block, `Spawner::Trial` for a trial spawner, and `None` for natural spawning, sieges, patrols, reinforcements and a spawner minecart. A spawner whose spawn data carries custom spawn rules never reaches it. The predicate always runs first, as `default_result` is its answer, so its random draws are vanilla's whatever a mod answers; a listener should be a pure function of its inputs, because the checks run again when a tick is replayed. The host is the read-only one: a listener reads the world and writes nothing. Not told of `/summon` or a spawn egg, which do not check placements. Server-side. Beyond NeoForge: one `SpawnCheck` answers this event and `mob_spawn_position_check`, which NeoForge gives two nested enums with the same three constants.
+method:Hooks::mob_spawned
+    A new mob of `kind` joined `dimension` at `pos`: `natural` when the
+method:Hooks::mob_split
+    A slime, magma cube or sulfur cube is dying and about to split into
+method:Hooks::mod_slot_changed
+    A mod's own equipment slot has changed: the committed notice, after
+method:Hooks::mod_slot_will_change
+    A mod's own equipment slot is about to change: the cancellable moment,
+method:Hooks::model_baking_completed
+    Every model of a resource load is baked and published (`ModelEvent.BakingCompleted`): the
+method:Hooks::movement_input
+    Local player movement input, after reading it and before applying it.
+method:Hooks::neighbor_notify
+    The block at `pos` (`state`) is about to tell its neighbours it
+method:Hooks::permission_handler_query
+    The selected permission handler of this server is asked to answer one node query. Only the
+method:Hooks::permissions_changed
+    NeoForge's `PermissionsChangedEvent`: the operator list is about to give player
+method:Hooks::play_level_sound_at_entity
+    A sound bound to `entity` is about to play (NeoForge's
+method:Hooks::player_changed_dimension
+    `player` (`name`) changed dimension (NeoForge's
+method:Hooks::player_clone
+    A player's data was copied to their new player (NeoForge's
+method:Hooks::player_destroyed_block
+    A player's break removed the block `state` from `pos`: the
+method:Hooks::player_login_start
+    A client sent Login Start: the first moment the server knows the name
+method:Hooks::player_move
+    A player's movement report is about to be applied: they would move from
+method:Hooks::player_move_check
+    A server player's move is about to be refused by one of the server's movement checks,
+method:Hooks::player_pong
+    A guest's client answered a ping (`ServerboundPongPacket`, vanilla's
+method:Hooks::player_recipe_book_click
+    A server player's recipe book requested a known recipe be placed in
+method:Hooks::player_set_spawn
+    NeoForge's `PlayerSetSpawnEvent`: a server player's respawn point is about to be
+method:Hooks::player_shield_disable
+    A server player's shield was disabled by a blocked melee hit. The shield cooldown is set
+method:Hooks::player_spawn_phantoms
+    `PlayerSpawnPhantomsEvent`: the phantom spawner is about to decide whether to try a
+method:Hooks::player_sprint
+    A server player's sprint started or stopped: their client sent
+method:Hooks::player_stat_award
+    A statistic is about to be awarded to a server player, before its count and scoreboard criteria
+method:Hooks::prepare_block_craft
+    The block at `pos` is about to make `result`, where vanilla computes
+method:Hooks::projectile_impact
+    A projectile hit something (NeoForge's `ProjectileImpactEvent`, posted
+method:Hooks::recipe_property_sets
+    Items a mod's own recipe type takes in a station slot, added to the
+method:Hooks::recipe_sources
+    Additional ingredient containers for server player `player` placing or checking a
+method:Hooks::register_commands
+    The commands native mods add to the server's command tree: push
+method:Hooks::register_configs
+    The config files native mods keep (NeoForge's `registerConfig`):
+method:Hooks::register_enchantment_damage_effects
+    Register namespaced enchantment damage value effects once before content loads.
+method:Hooks::register_fluid_models
+    The models of your world fluids (NeoForge's `RegisterFluidModelsEvent`): push a
+method:Hooks::register_runtime_sprites
+    Collect static, mod-generated PNGs for the block and GUI atlases. Called at
+method:Hooks::register_select_item_model_property
+    The categorical item model properties a mod adds (NeoForge's
+method:Hooks::register_texture_atlases
+    Declare atlases beside the game's (`RegisterTextureAtlasesEvent`), each with the atlas
+method:Hooks::register_villager_professions
+    Declare villager professions once per mod load, before world admission.
+method:Hooks::render_frame
+    Before preparing an in-world frame, after `render_frame_pre`. Return `Flow::Cancel`
+method:Hooks::render_living_pre
+    Before a living entity is drawn (NeoForge's `RenderLivingEvent.Pre`): once a frame for each
+method:Hooks::render_player_pre
+    Before a player is drawn (NeoForge's `RenderPlayerEvent.Pre`): once a frame for each other
+method:Hooks::render_stars
+    Before the renderer submits a nonempty stock or `core/stars` draw for the main world view.
+method:Hooks::replace_vanilla_commands
+    The vanilla root commands a dedicated server's mod takes over: push the root names
+method:Hooks::replay_advanced
+    A once-a-frame sample of the replay's clock, on a frame it moved: `position_ms` is where
+method:Hooks::replay_closed
+    The replay of `recording` closed, whatever closed it: a mod's `replay_close`, Escape,
+method:Hooks::replay_open_failed
+    A `replay_open` the game accepted opened nothing: `request` is the id the call
+method:Hooks::replay_opened
+    A replay is open and its first frame is set up: `recording` is its id (as
+method:Hooks::screen_char_typed_pre
+    A character was typed at the open screen
+method:Hooks::screen_key_pressed_pre
+    A key went down over the open screen (`ScreenEvent.KeyPressed.Pre`,
+method:Hooks::screen_mouse_dragged_pre
+    Before a held-button movement reaches screen drag handlers. Synthetic
+method:Hooks::screen_render_post
+    The open screen has drawn itself and its tooltips (`Screen.extractRenderStateWithTooltipAndSubtitles`,
+method:Hooks::screen_room
+    Room for a mod's own panel right of the open container screen's window, in GUI pixels:
+method:Hooks::screen_transparent_background
+    `Screen.extractTransparentBackground`: draws the translucent dark background
+method:Hooks::server_about_to_start
+    The server is about to open its worlds: nothing of the world is
+method:Hooks::server_list_ping
+    Paper's `PaperServerListPingEvent`: a client asked a server for its
+method:Hooks::server_stopped
+    Fired once at the end of server teardown, after `server_stopping` and
+method:Hooks::server_tick_rate_changed
+    `/tick rate` set the server's rate, or a `/tick sprint` ended
+method:Hooks::sleep_finished_time
+    Enough players have slept through the night in level `dimension`
+method:Hooks::tab_list_latency_width
+    Before the visible player list is laid out, request the width it allots
+method:Hooks::toast_add
+    A client toast is about to enter its queue (`ToastAddEvent`). Return
+method:Hooks::use_item_on_block
+    `UseItemOnBlockEvent`: after a phase was chosen, before its Part or
+method:Hooks::validate_tickets
+    `dimension`'s level has loaded the saved chunk tickets of `controller`
+method:Hooks::vanilla_game_event
+    A vanilla game event is about to reach its listeners (NeoForge's
+method:Hooks::viewed_level_sound
+    A sound of a level the server opened for viewing (arismoko/horizon#3716) reached this client, and the
+method:Hooks::visuals
+    The world frame's local, world-space rim and colored-light sources.
+method:Hooks::wind_burst
+    Before a wind burst interacts with blocks, `wind_burst(dimension, center, blocks)` receives the shuffled candidate positions. Remove positions to spare those blocks; entity knockback and the shuffle's random draws are unchanged. Not called when mob_griefing prevents a breeze from interacting with blocks. Bundles need "hooks": @API:wind_burst@.
+method:InstanceGroups::create_group
+    Allocate up to 16,384 copies, initially length zero. Each mod may reserve 65,536
+method:ItemPart::can_equip
+    NeoForge's `IItemExtension.canEquip`: may `stack` go into the equipment
+method:ItemPart::can_grindstone_repair
+    NeoForge's `IItemExtension.canGrindstoneRepair`: does the grindstone repair `stack` as
+method:ItemPart::damage_item
+    `IItemExtension.damageItem`: the wear `stack` is about to take
+method:ItemPart::dispense_item
+    `DispenserBlock.getDispenseMethod`: choose a behaviour for any item,
+method:ItemPart::hurt_enemy
+    A player's hit landed on the mob `entity` of type `kind`
+method:ItemPart::inventory_tick
+    A server tick of `stack`, the stack a player carries in `slot`: where
+method:ItemPart::is_not_replaceable_by_pick_action
+    NeoForge's `IItemExtension.isNotReplaceableByPickAction`: must a pick (the pick-block
+method:ItemPart::is_primary_item_for
+    NeoForge's `IItemExtension.isPrimaryItemFor`: is `stack`'s item primary for
+method:ItemPart::item_bar
+    The small bar `GuiGraphicsExtractor.itemDecorations` draws under an
+method:ItemPart::item_interact_mob
+    `ItemStack.interactLivingEntity`: after ordinary entity interactions
+method:ItemPart::on_dropped_by_player
+    `IItemExtension.onDroppedByPlayer`: `player` (the acting player's
+method:ItemPart::on_entity_item_update
+    `IItemExtension.onEntityItemUpdate`: each tick of a dropped item
+method:ItemPart::on_use_tick
+    `Item.onUseTick` of `stack`, used by `entity` with `remaining` ticks
+method:ItemPart::tooltip_component_draw
+    Render the measured component at origin, inside the tooltip background.
+method:ItemPart::use_duration
+    `Item.getUseDuration` of `stack`, in ticks: `duration` arrives with
+method:ItemPart::use_on
+    A player uses `stack` (right click) with `self.hand` on the block at
+method:ItemStorage::page
+    Clears `page` and fills it with what it holds from position `cursor` on, as far as the page
+method:ItemsRegistrar::item_key
+    Request an item by registry id, validated after all declarations.
+method:KeyMappingsRegistrar::register_key_mapping
+    Register a Controls binding owned by the calling mod (`RegisterKeyMappingsEvent`).
+method:LevelRandomHost::swept_entity
+    The exact entity named by the current `entity_inside` callback. Returns
+method:LevelWriteHost::set_block
+    Replace the block at `pos` with `state` through `Level.setBlock(pos, state, flags)`, as
+method:LoopContext::mod_recipe_property_contains
+    Whether a mod-created recipe property set accepts an item ID. Unknown
+method:MenuPart::menu_screen
+    Lay out a content menu opened without a matching mod block, keyed by its
+method:MenuPart::menu_slot_pickup
+    Whether a slot of a registered vanilla or mod menu gives up the stack it holds
+method:MenuPart::menu_transfer
+    A recipe viewer's "+" on a mod menu (JEI's `IRecipeTransferHandler`):
+method:MenusRegistrar::menu_recipe_book
+    Declare this menu's book, authoritative recipe type and destination roles.
+method:Messages::console_log
+    Side: server.
+method:PackFinders::add_pack_finders
+    Add a bundled pack to this repository. A registration for the other pack
+method:PayloadCodec::decode
+    Reads one value, leaving any following bytes to the caller.
+method:PayloadsRegistrar::add_client_payload_handler
+    Attach the client callback to this owner's already declared clientbound
+method:PayloadsRegistrar::add_payload
+    Register a declaration and its receiving callbacks. Invalid declarations
+method:PoiTypeExtensions::extend
+    Add the states `states` selects to the POI type `poi_type` (`minecraft:home`).
+method:Profiles::resolve_name
+    Side: server.
+method:RecipeBooksRegistrar::recipe_book_type
+    Register an explicit lowercase `namespace:path` in any manifest-owned namespace.
+method:ResourceHandler::is_valid
+    Whether `resource` may go in index `index` at all (`isValid`). The default uses capacity;
+method:ResourceHandler::set_max_stack_size
+    Set the container limit transactionally, accepting 1..=99 (vanilla's upper bound).
+method:RuntimeLevels::delete
+    Side: server.
+method:RuntimeLevels::open
+    Side: server.
+method:RuntimeLevels::unload
+    Side: server.
+method:SectionGeometryContext::add
+    Adds `quad`, drawn with the block atlas sprite `sprite` (`minecraft:block/stone`, a mod's
+method:SettingsRegistrar::categorize_setting
+    Give a setting the mod registered already a section on its page in Options > Mods:
+method:SettingsRegistrar::register_setting
+    Register a setting shown on the calling mod's page in Options > Mods (NeoForge's
+method:SpecialModelRenderer::extract
+    `extractArgument` and `submit` in one: the models to draw for `stack`, in order, from the
+method:StructurePiece::post_process
+    `StructurePiece.postProcess`: place the piece's blocks and entities
+method:StructureType::after_place
+    `Structure.afterPlace`, run once per chunk after all pieces were
+method:StructuresRegistrar::add_structure_type
+    Register structure type `name` with `ty`; mods reach it through
+method:Tags::item_tags
+    The item tags `item` is in (vanilla's `Holder.tags()`, `ItemStack.getTags()`), by tag
+method:Tags::key
+    Resolve a validated name once. The name need not currently have members;
+method:TicketValidation::remove_block_tickets
+    Remove every ticket the block holds, of both kinds
+method:TicketValidation::remove_entity_tickets
+    Remove every ticket the entity holds, of both kinds
+method:TicketsRegistrar::register_ticket_controller
+    Register ticket controller `name`, the way NeoForge's `RegisterTicketControllersEvent`
+method:VillagerProfessions::register
+    Declare one profession; all references are checked before publication.
+method:WorldDrawContext::beam
+    Submit a beacon's beam atomically, textured and scrolling as a beacon's at this view's
+method:WorldDrawContext::draw_model_instances
+    Draw every copy in `instances` of the resolved `model`.
+method:WorldDrawContext::lines
+    Submit unlit ARGB world lines atomically. Invalid coordinates or widths,
+method:WorldDrawContext::pipeline_quads
+    Submit world quads drawn by the mod pipeline `pipeline`, atomically: its shader gets each
+method:WorldDrawContext::quads
+    Submit unlit, alpha-blended world quads atomically, using the white atlas texel.
+method:WorldDrawContext::text
+    Submit a line of text atomically, facing the camera as a name tag does, in the game's
+method:WorldDrawContext::usage
+    Queued counts and fixed capacities, shared by both depth modes and all listeners.
+method:prelude::BlockEntitiesServerHost::block_entity_sync
+    Side: server.
+method:prelude::BlockStatesHost::block_state_string
+    Side: both.
+method:prelude::BlockStatesHost::item_block
+    Side: both.
+method:prelude::BlockStatesServerHost::set_block_property
+    Side: server.
+method:prelude::ClientInputClientHost::claim_items
+    Side: client.
+method:prelude::ClientInputClientHost::click_mapping
+    Side: client.
+method:prelude::ClientInputClientHost::clipboard_text
+    Side: client.
+method:prelude::ClientInputClientHost::consume_click
+    Side: client.
+method:prelude::ClientInputClientHost::set_mapping_down
+    Side: client.
+method:prelude::ClientRenderClientHost::create_dynamic_texture
+    Side: client.
+method:prelude::ClientRenderClientHost::dynamic_texture_budget
+    Side: client.
+method:prelude::ClientRenderClientHost::free_dynamic_texture
+    Side: client.
+method:prelude::ClientRenderClientHost::gui_sprite
+    Side: client.
+method:prelude::ClientRenderClientHost::instance_group_write
+    Atomically overwrite retained model copies; use [`InstanceGroupRef::write`].
+method:prelude::ClientRenderClientHost::mod_image
+    Side: client.
+method:prelude::ClientRenderClientHost::refresh_biome_colors
+    Side: client.
+method:prelude::ClientRenderClientHost::refresh_render_visibility
+    Side: client.
+method:prelude::ClientRenderClientHost::sprite_pixels
+    Side: client.
+method:prelude::ClientRenderClientHost::update_dynamic_texture
+    Side: client.
+method:prelude::ClientViewClientHost::native_corner_shown
+    Side: client.
+method:prelude::ClientViewClientHost::set_camera_entity
+    Side: client.
+method:prelude::ClientViewClientHost::set_camera_type
+    Side: client.
+method:prelude::ClientViewClientHost::set_local_rotation
+    Side: client.
+method:prelude::ClientViewClientHost::show_action_bar
+    Side: client.
+method:prelude::ConfigClientHost::official_extra_settings
+    Side: client.
+method:prelude::ConfigClientHost::setting_bool
+    Side: client.
+method:prelude::ConfigClientHost::setting_choice
+    Side: client.
+method:prelude::ConfigClientHost::setting_color
+    Side: client.
+method:prelude::ConfigClientHost::setting_f64
+    Side: client.
+method:prelude::ConfigHost::config_files
+    Side: both.
+method:prelude::ConfigHost::data_files
+    Side: both. The calling mod's bulk files in
+method:prelude::ConfigHost::loaded_mod_ids
+    The ids of every mod loaded at startup (`horizon-mod.toml` ids, native, wasm and content
+method:prelude::ConfigServerHost::log_file
+    Side: server.
+method:prelude::ConfigServerHost::set_tick_rate
+    Side: server.
+method:prelude::ConfigServerHost::take_mob_costs
+    Side: server.
+method:prelude::ConfigServerHost::world_data_files
+    Side: server. The calling mod's bulk files in the current save's
+method:prelude::DiagnosticsServerHost::event_trace_take
+    Side: server.
+method:prelude::DiagnosticsServerHost::profiler_report
+    Side: server.
+method:prelude::DiagnosticsServerHost::profiler_start
+    Side: server.
+method:prelude::DrawClientHost::bake_layer
+    Side: client.
+method:prelude::DrawClientHost::local_player_arm_skin
+    Side: client.
+method:prelude::EffectsClientHost::flame_particle
+    Side: client.
+method:prelude::EffectsClientHost::muffle_sounds
+    Muffles the game's sounds for a while, as ears ringing after a close
+method:prelude::EffectsClientHost::play_local_pcm
+    Side: client.
+method:prelude::EffectsClientHost::sound_source_pause
+    Side: client.
+method:prelude::EntitiesHost::level
+    Side: both.
+method:prelude::EntitiesServerHost::summon
+    Side: server.
+method:prelude::ExportClientHost::start_export
+    Side: client.
+method:prelude::HttpServerHost::http_get
+    Side: server.
+method:prelude::HudLayersClientHost::hud_layer_bounds
+    Side: client.
+method:prelude::ItemParticlesClientHost::item_particle_options
+    Resolve vanilla's `ItemParticleOption` for this stack using the ground
+method:prelude::ItemsServerHost::dispense_default
+    Side: server.
+method:prelude::KeysHost::biome_key
+    Side: server. The biome in the installed world registry, or None on a client,
+method:prelude::KeysHost::block_key
+    Side: both.
+method:prelude::KeysHost::effect_key
+    Side: both.
+method:prelude::KeysHost::registry_protocol_id
+    Side: both.
+method:prelude::LevelsHost::is_loaded
+    Side: both.
+method:prelude::MathHost::math_profile
+    Side: both.
+method:prelude::MenusServerHost::menu_set_items
+    Side: server.
+method:prelude::MobsServerHost::kill_mob
+    Side: server.
+method:prelude::ModEnchantmentsServerHost::enchantment_level_for
+    Side: server. Ask `get_enchantment_level_for` with the wearer `owner`
+method:prelude::ModSlotsServerHost::mod_slot_changed
+    Side: server. Tell every `mod_slot_changed` listener that the mod's
+method:prelude::ModSlotsServerHost::mod_slot_will_change
+    Side: server. Ask every `mod_slot_will_change` listener in priority
+method:prelude::ModStateServerHost::cancel_task
+    Side: server.
+method:prelude::ModStateServerHost::schedule_task
+    Side: server.
+method:prelude::ModStateServerHost::transaction_close
+    Side: server.
+method:prelude::ModStateServerHost::transaction_open
+    Side: server.
+method:prelude::NetworkClientHost::disconnect
+    Side: client.
+method:prelude::NetworkClientHost::send_packet
+    Side: client.
+method:prelude::PayloadsBackendMut::player_send_payload
+    Side: server.
+method:prelude::PayloadsClientHost::queue_payload_to_server
+    Side: client.
+method:prelude::PayloadsServerHost::send_payload_to_players
+    Side: server.
+method:prelude::PlayersClientHost::cross_passage
+    Moves the window's player through `passage` (arismoko/horizon#3775), one its server told it of, as
+method:prelude::PlayersClientHost::set_local_player_on_ground
+    Side: client.
+method:prelude::PlayersClientHost::set_local_player_velocity
+    Side: client.
+method:prelude::PlayersServerHost::ban_ip
+    Side: server.
+method:prelude::PlayersServerHost::ban_player
+    Side: server.
+method:prelude::PlayersServerHost::create_offline_player_data
+    Side: server.
+method:prelude::PlayersServerHost::player_resend_command_tree
+    Side: server.
+method:prelude::PlayersServerHost::player_set_terrain_view
+    Side: server.
+method:prelude::PlayersServerHost::server_define_terrain_view
+    Side: server.
+method:prelude::PlayersServerHost::server_move_inventory_stack
+    Side: server.
+method:prelude::PlayersServerHost::set_offline_player_data
+    Side: server.
+method:prelude::ProjectilesServerHost::spawn_projectile_from_rotation
+    Side: server. `Projectile.spawnProjectileFromRotation` for a thrown item
+method:prelude::RecipePropertiesHost::mod_recipe_property_contains
+    Side: both.
+method:prelude::RecipesClientHost::place_recipe
+    Side: client.
+method:prelude::RecipesClientHost::transfer_recipe_check
+    Side: client.
+method:prelude::RecipesClientHost::transfer_recipe_id
+    Side: client.
+method:prelude::RecipesHost::recipes_of_type
+    Side: both.
+method:prelude::RecordingClientHost::recording_start
+    Side: client.
+method:prelude::RecordingClientHost::recording_status
+    Side: client.
+method:prelude::RecordingClientHost::recording_stop
+    Side: client.
+method:prelude::ReplayClientHost::replay_add_marker
+    Side: client.
+method:prelude::ReplayClientHost::replay_open
+    Side: client.
+method:prelude::ReplayClientHost::replay_replace_markers
+    Side: client.
+method:prelude::ReplayClientHost::replay_write_mod_data
+    Side: client.
+method:prelude::ScreensClientHost::menu_blur_radius
+    Side: client.
+method:prelude::ScreensClientHost::mod_screen_grab_pointer
+    Side: client.
+method:prelude::ScreensClientHost::open_inventory
+    Side: client.
+method:prelude::ScreensClientHost::request_screenshot
+    Side: client.
+method:prelude::TextHost::text_from_legacy
+    Side: both.
+method:prelude::TitleRequestClientHost::request_title
+    Side: client.
+method:prelude::WindowIconClientHost::set_window_icon
+    Side: client.
+method:prelude::WorldRequestClientHost::request_world
+    Side: client.
+method:wire::Record::apply
+    Applies one complete reply, refusing malformed or trailing bytes atomically.
+method:wire::Record::encode
+    Writes the argument into a hook call.
+method:wire::Wire::take
+    Decodes one value, leaving any following bytes for the caller.
+trait:AnimationTypes
+    What a mod's registered targets and interpolations do (the `AnimationTarget` and
+trait:Behavior
+    A mod's own brain behavior, run by the species' brain beside vanilla's:
+trait:BlockEntityDrawContext
+    What a block entity, mob or player submit hook draws with, in blocks under a pose stack (`PoseStack`): one per hook call.
+trait:BlockEntityPartState
+    A block entity Part's typed state: one value per block entity of the Part's type,
+trait:BlockEntityTransform
+    Saved-data transform, shared by native and wasm declarations.
+trait:BlockMetadata
+    Read-only metadata, lent by a host's block-states service or a tint worker.
+trait:CameraDrawContext
+    What `block_screen_effect_draw` draws with, one per hook call: quads in camera space, in
+trait:ClientReloadListener
+    A client-side `SimplePreparableReloadListener`, as `ServerReloadListener`
+trait:CommandArgumentType
+    A command argument type a mod registers: how one kind of argument is validated and completed.
+trait:ConfigFiles
+    The calling mod's checked file service on either side. The historical
+trait:CraftingRecipeKind
+    A mod's typed crafting serializer and pure matching callbacks.
+trait:CrashSection
+    A crash report line a mod computes when the report is written: NeoForge's
+trait:CriterionTest
+    A mod's predicate for its advancement trigger, supplied as an `Arc<dyn CriterionTest>` to
+trait:DrawContext
+    What the HUD, screen and tooltip hooks draw with, in GUI pixels: one per hook call.
+trait:EnchantmentDamageEffect
+    A registered value transformation. Called only for nodes naming this effect.
+trait:EntityPartState
+    An entity Part's typed state: one value per entity of the Part's type, owned by the
+trait:EntitySelectorType
+    A selector token a mod registers: its base selection and which candidates it keeps.
+trait:FeatureContext
+    What a [`FeatureType`] sees while it places: the world around the origin (the chunk being
+trait:FeatureType
+    A mod's feature type: places one configured feature at a position. Implemented once, kept by
+trait:IPayloadHandler
+    One receiving owner for a registered id and direction, never an all-mod broadcast.
+trait:Interaction
+    NeoForge's documented `RegisterCauldronInteractionEvent.Interaction` counterpart.
+trait:ItemContainerProvider
+    A registered item's dynamic slot count. The item type is bound at registration; this
+trait:ItemStorage
+    A block's items by kind: how much of one kind it holds and has room for, and its writes, by
+trait:LoadCondition
+    A handler that reads the condition's JSON from a borrowed raw value.
+trait:PartStateHolder
+    A holder Part state is kept on: a scoped handle that a call checks against the host before
+trait:Registrar
+    What a mod's [`Hooks::register`](crate::Hooks::register) attaches its parts with, and
+trait:RegistrationRefusalRegistrar
+    Engine admission plumbing; mods call `RegistrationContext::refuse` instead.
+trait:ReloadApply
+    Infallible publication, run once, only after every listener prepared successfully: what a
+trait:ResourceHandler
+    The contents of one holder (a block entity as one side reaches it, an item where it lives),
+trait:SectionGeometryContext
+    One section a [`SectionGeometry`] adds quads to. The section's quads, its own blocks' and
+trait:ServerReloadListener
+    A server-side `SimplePreparableReloadListener`: prepare reads the new pack
+trait:SpecialModelRenderer
+    A mod's special model renderer: vanilla's `SpecialModelRenderer`, held by the game for every
+trait:StartupScreen
+    The game's side of the startup loading screen. A mod reaches it through
+trait:TicketValidation
+    The tickets one controller loaded, as `validate_tickets` hands them out
+trait:TooltipAppender
+    The lines a data component adds to its stack's tooltip. Kept by the game from registration on;
+trait:UnspawnedMobEdits
+    The edits a hook may make to the mob it was lent, beside the handle's reads.
+trait:VillagerProfessions
+    Load-scoped profession registrar. Registration records the calling mod as owner.
+trait:feature::RandomSource
+    A random number source lent by the game for one call. Draws advance the game's own
+trait:prelude::PayloadsBackendMut
+    Player-targeted sends, exposed naturally through [`PlayerRef::send_payload`].
+trait:wire::Put
+    What can be written: every [`Wire`] value, and the borrowed forms a call passes
+type:AttachedEnergy
+    Energy kept in an int attachment of a holder (`SimpleEnergyHandler`): up to `capacity`,
+type:BakedModelView
+    An allocation-free view of the candidate model's geometry.
+type:BanListKind
+    Which of the dedicated server's two ban lists a call reads.
+type:BiomeKey
+    A biome registry entry in one installed world data generation.
+type:BlockSprites
+    What a block draws on each side, in [`Direction::ALL`]'s order (down, up, north, south, west, east).
+type:BundleItems
+    A bundle's item handler at a place, using the game's shared bundle weight rules.
+type:CategorizeSettingError
+    Why `Registrar::categorize_setting` refused a category. Its own type, not
+type:CauldronFire
+    Authoritative callback outcome; runtime refusal and traps refuse the action.
+type:ChunkDeltaCursor
+    A position in one open level's chunk change history. Retain the cursor returned by
+type:ChunkDeltas
+    A level's chunk changes, or a replacement snapshot of all its loaded keys.
+type:ClientEntityRefusal
+    Why a per-client entity call did nothing.
+type:Command
+    Literal words use ASCII letters, digits, `_` and `-`, matched with their case as Brigadier's
+type:CommandReplyRefusal
+    Why `Commands::reply_later` told nobody. The line is then not delivered at all.
+type:ConfigFileError
+    Why a config file call was refused.
+type:ConfigPath
+    A relative, `/`-separated path, checked once. Each component must satisfy
+type:ConnectionKind
+    Which vanilla rule a connection query comes from: the block asking is a fence,
+type:ConsoleLogRefusal
+    Why `host.messages().console_log` wrote nothing. The line is then not logged at all.
+type:DataMapProjection
+    A server-side declaration that projects one data map into a synced attachment.
+type:DynamicTextureBudget
+    What the calling mod may still create: images and bytes of pixels left of its budget
+type:DynamicTextureError
+    Why a dynamic texture call changed nothing. The mod's images, every other mod's and the
+type:EffectApplicable
+    The answer to `mob_effect_applicable`: whether an effect can land on an
+type:EntityReach
+    Which of the server's reach rules a player's reach read answers. Each is
+type:EntityRenderState
+    One entity's frame, as `EntityRenderer.extractRenderState` fills an `EntityRenderState`:
+type:EntityTypeKey
+    An entity type (`minecraft:zombie`) in the built-in entity-type registry, in
+type:EntityWrite
+    A typed write to the entity the sweep is inside, as vanilla's `entityInside` blocks
+type:EquipmentRender
+    How a mod lets a living entity's worn and held items draw this frame
+type:EventTraceEntry
+    One mod listener's call in an event trace.
+type:ExplosionSettings
+    What a mod's blast takes beyond the source, centre, radius, fire and
+type:ExportError
+    Why a call could not start or stop an export. Wire variants are fixed once published.
+type:FeatureFlags
+    The feature flags a world enables (`FeatureFlagSet`, `LevelReader.enabledFeatures`), each
+type:FeatureRefusal
+    Why `level.generate_tree` was not tried: the call was refused before the feature ran.
+type:FluidStates
+    The fluid-state facts service, available in setup, reload and world callbacks after keys resolve.
+type:FluidTypeProperties
+    What a registered fluid is, apart from any level or entity. Vanilla reads the entity
+type:GameEventKey
+    An entry of the startup `minecraft:game_event` registry. Reloading world data
+type:GameTestContext
+    API-owned coordinates for one attempt, valid only during its callback.
+type:GoalContext
+    What a [`Goal`] runs with: its mob, the world read view of the mob's tick,
+type:GuiClipRefusal
+    Why [`crate::DrawContext::push_clip`] or [`crate::DrawContext::pop_clip`] changed nothing.
+type:GuiDraw
+    One `GuiGraphicsExtractor` call.
+type:HiddenParts
+    The parts a mod hid from a vanilla model this frame (`render_player_pre`, `render_living_pre`), by their
+type:HurtSource
+    A hit's `DamageSource` for `HURT_SERVER`: its type (`minecraft:fall`),
+type:InsideWrite
+    A write at the block an entity is inside, asked for when the part is told and applied
+type:InstanceGroupRef
+    Persistent copies of one resolved model, retired on reload, world close, mod disable or destroy.
+type:ItemClick
+    A player's item use, including after target fallthrough (`RightClickItem`).
+type:ItemModelLayer
+    One rendered layer of a special item model, optionally owning its own item display transform.
+type:KnockbackEntry
+    Which entry of vanilla's `LivingEntity.knockback` a push came through, as
+type:LandingWrite
+    A write at the block an entity landed on (`Block.fallOn`).
+type:LimitingEnergyHandler
+    Another handler with at most `max_insert` going in and `max_extract` coming out per call
+type:LivingRenderState
+    What a living entity's frame adds to [`EntityRenderState`], as
+type:ModHookCost
+    One mod hook's calls in a session.
+type:ModParticle
+    One particle of a provider's type, as its tick reads and writes it: the fields of vanilla's
+type:ModelVertex
+    A corner of a baked face (`ModelPart.Vertex`): in texels in its part's
+type:MoveCause
+    Why an entity physically moves (`Entity.move`'s `MoverType`, the
+type:NodeCommand
+    A [`Command`] usage whose permission is a Boolean permission node, pushed by
+type:PackageDependency
+    One dependency, incompatibility, discouragement or ordering declaration.
+type:PayloadAccepted
+    Queued locally, not a delivery acknowledgement. Disconnect invalidates pending work.
+type:PayloadHandleError
+    A receiving callback's closed failure or contention result.
+type:PayloadRegistrar
+    NeoForge-style registration settings. Modifiers return another view and leave
+type:PosedParts
+    The humanoid parts of a model, posed this frame: a fixed-size snapshot, nothing allocated.
+type:PredictedClickStack
+    Identity and count of a nonempty stack in the client's container prediction.
+type:ProfileResolution
+    How a [`Profiles`] lookup stands: the game resolves profiles in the background, so a
+type:ProjectileRef
+    A projectile of the open world (vanilla's `Projectile`), narrowed with
+type:RaidRef
+    A raid of a level (`Raid`), by the id `Raids` keeps it under, which the
+type:Recipe
+    A recipe in force (`RecipeManager.getAllRecipesFor`), whatever its type
+type:RecordingError
+    Why a recording call changed nothing.
+type:RecordingInfo
+    One saved recording in the recordings folder, as `recordings` lists it.
+type:RecordingStatus
+    How the session's recording stands, as `recording_status` reads it this frame.
+type:RegenRefusal
+    Why `level.regenerate_chunks` changed nothing: the whole call was refused before any chunk changed.
+type:RegisteredKeyBind
+    One key binding entry (Vanilla, Horizon, or Mod) returned by [`ClientHost::all_keybinds`].
+type:ReplayError
+    Why a replay call changed nothing, or why an accepted `replay_open` opened nothing
+type:ReplayState
+    The replay this window plays, as `replay_state` reads it this frame.
+type:Scene
+    A scene `DrawContext::draw_scene` draws: its blocks, and optionally the entities
+type:SceneClock
+    A scene's own clock, kept under `id` and the calling mod (give each scene its own id).
+type:ScopedActionResult
+    A scoped action's result. The returned stacks belong to the caller, not to the fake's
+type:ScreenshotError
+    Why `ClientHost::request_screenshot` did not queue a screenshot. Nothing was
+type:Side
+    Which installations must carry a package, not the executing host's side.
+type:SpawnFlags
+    Which categories a level's natural spawning (`NaturalSpawner.spawnForChunk`)
+type:SpawnLimits
+    How many mobs of each spawning category a level's natural spawning allows
+type:StartupProgress
+    A mod's bar on the startup loading screen (NeoForge's `ProgressMeter`), from
+type:StoragePage
+    One page of a storage's listing: at most its limit of (kind, amount) entries. The limit is the
+type:StructureRefusal
+    Why `level.generate_structure` was not tried: the call was refused before the structure ran.
+type:SweptEntity
+    An entity's read-only motion and posture during a block's `entity_inside` callback.
+type:TeamError
+    Why a team call was refused. Nothing changes then.
+type:TeamRef
+    A scoreboard team by name, as `team` and `add_team` return it. A handle resolves again on each call:
+type:TerrainView
+    An immutable outbound terrain view. All state IDs come from the server's block registry.
+type:TooltipImageSource
+    The renderer and stack supplying an image in the ordered tooltip list.
+type:TooltipPlacement
+    Where a component's lines go among the other components' lines (NeoForge's
+type:UnspawnedMobRef
+    A mob the game has made but not yet added to a level (`finalize_spawn`'s and
+type:UseRefusal
+    Why `level.use_item_on_block` did not try the item: the call was refused before the item ran.
+type:backend::ActionRefused
+    Why a fake player's `perform_action` did nothing at all: it was refused before any of the
+type:item::containers::ModRevision
+    Which contents a `ModBlockEntity` has had: one per entity made (a clone
+type:item::item_stack::ItemStack
+    A nonempty, owned item value. Maxima are checked when the game accepts a write,
+type:item::menu::AnvilUpdate
+    What `AnvilUpdateEvent` asks about once `createResult` made vanilla's
+type:permission::PermissionContext
+    One context a caller supplies with a query: a key the mod chose and its value.
+type:permission::PermissionError
+    Why a permission query or declaration was refused. A refusal never falls back to a grant.
+type:text::TextClick
+    A text component's click action.
+type:text::TextFormError
+    A refused Text crossing. No partially converted fields are written.
+type:text::TextNode
+    One typed shallow component and its position in the tree.
+type:text::TextNodeContent
+    Shallow content. Recursive values appear only in related rows.
+type:text::TextNodeHover
+    Shallow hover event. Text and entity-name values use related rows.
+type:wire::Refused
+    A call record refused before it can be encoded, such as an oversized owned snapshot.
+type:wire::Writer
+    A buffer values are written to. Reuse one to keep the allocation.
